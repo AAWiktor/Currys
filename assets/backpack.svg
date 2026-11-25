@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36.508" height="49.0681" viewBox="0 0 36.508 49.0681" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="backpack">
+<path id="handle" d="M11.105 9.04468V6.6617C11.105 2.84894 13.488 1.3 18.254 1.3C23.0199 1.3 25.4029 2.84894 25.4029 6.6617V9.04468" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#5832D0"/>
+<path id="body" d="M11.105 9.04468H25.4029C30.7646 9.04468 33.1476 12.0234 33.505 17.3851L35.1731 40.6191C35.5306 45.3851 33.1476 47.7681 28.3816 47.7681H8.12633C3.36037 47.7681 0.977388 45.3851 1.33484 40.6191L3.00292 17.3851C3.36037 12.0234 5.74335 9.04468 11.105 9.04468Z" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#5832D0"/>
+<path id="strap" d="M11.104 15.0021L11.104 36.4489" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#5832D0"/>
+<path id="strap_2" d="M25.4018 15.0021L25.4018 36.4489" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#5832D0"/>
+<path id="front-pocket" d="M6.33909 26.917H30.1689V41.8106C30.1689 43.5979 28.9774 44.7894 27.1902 44.7894H9.31781C7.53058 44.7894 6.33909 43.5979 6.33909 41.8106V26.917Z" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#5832D0"/>
+</g>
+</svg>

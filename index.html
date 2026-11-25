@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find my PC – laptop assistant prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#4c12a1; --on-primary:#fff; --tint:#f1ebf9; --accent:#e5006d;
+  --text:#213038; --muted:#56626b; --border:#e1e5e9; --control:#7d8890;
+  --page:#f2f2f2; --card:#fff; --input:#cbd3da; --card-border:#d8d8e4; --panel:#f4f3f8;
+  --radius-card:12px; --radius-btn:24px;
+  --font:'Figtree',system-ui,sans-serif;
+  /* motion tokens taken from the Orca assistant (Microsoft Collections 0.8.1) */
+  --dur-fast:.15s; --dur-base:.2s; --dur-slow:.4s; --dur-enter:.3s; --dur-stagger:.5s; --dur-select:.3s;
+  --ease-push:cubic-bezier(.69,.01,.14,.99); --ease-overshoot:cubic-bezier(.35,.37,0,1.32);
+  --translate-md:12px; --translate-answer-in:140px; --scale-select:.98;
+  --stagger-base:.1s; --stagger-inc:.04s;
+  --btn-primary-hover:color-mix(in srgb,#4c12a1 88%,#000);
+  --shadow-md:0 2px 8px rgba(0,0,0,.12); --shadow-lg:0 4px 16px rgba(0,0,0,.12); --shadow-sm:0 1px 6px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--text);background:var(--page);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+img{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #8b5fd1;outline-offset:2px;border-radius:6px}
+.ico{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- buttons (Kind=Primary / Secondary / Quiet) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border-radius:var(--radius-btn);font-size:16px;line-height:20px;white-space:nowrap;cursor:pointer;
+  transition:background-color var(--dur-base) ease,color var(--dur-base) ease,border-color var(--dur-base) ease,box-shadow var(--dur-base) ease,transform var(--dur-fast) ease,opacity var(--dur-base) ease}
+.btn .ico{font-size:18px}
+.btn--primary{background:var(--primary);color:var(--on-primary);font-weight:700}
+.btn--primary:hover{background:var(--btn-primary-hover);box-shadow:var(--shadow-lg)}
+.btn--primary:active{transform:scale(.985)}
+.btn--secondary{background:#fff;border:2px solid var(--primary);font-weight:500;color:var(--text)}
+.btn--secondary:hover{background:color-mix(in srgb,#4c12a1 5%,#fff);box-shadow:var(--shadow-sm)}
+.btn--quiet{padding:0 4px;color:var(--primary);font-weight:500;text-decoration:underline;text-underline-position:from-font}
+.btn--quiet:hover{background:color-mix(in srgb,#4c12a1 6%,transparent)}
+.btn--lg{height:48px;padding:0 28px}
+.btn--lg .ico{font-size:20px}
+.btn--bundle{height:32px;border:2px solid var(--accent);background:#fff;border-radius:16px;font-size:14px;font-weight:500;padding:0 20px}
+.btn--bundle:hover{background:color-mix(in srgb,#e5006d 6%,#fff)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;pointer-events:none;box-shadow:none}
+.btn--full{width:100%}
+
+/* ---------- chrome: promo + header + breadcrumb ---------- */
+.promo{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--dur-enter) var(--ease-push)}
+.promo.is-off{grid-template-rows:0fr}
+.promo>div{overflow:hidden}
+.promo__in{background:var(--primary);color:#fff;display:flex;gap:8px;align-items:center;justify-content:center;padding:10px 16px;font-size:14px;font-weight:500;line-height:20px;text-align:center}
+.promo__in button{display:grid;place-items:center;font-size:18px;opacity:.95;border-radius:50%}
+.promo__in button:hover{background:rgba(255,255,255,.18)}
+.hdr{background:#fff}
+.hdr__util{background:#f1f1f1;display:flex;justify-content:flex-end;gap:10px;align-items:center;padding:4px 94px 4px 0;font-size:12px;line-height:17px;white-space:nowrap}
+.hdr__util a{color:var(--text);text-decoration:none;cursor:pointer}
+.hdr__util a:hover{text-decoration:underline}
+.hdr__util i{font-style:normal;color:var(--muted)}
+.hdr__main{display:flex;align-items:center;gap:36px;padding:24px 94px 24px 86px;border-bottom:1px solid var(--border)}
+.hdr__logo{width:60px;height:60px;flex:none}
+.hdr__nav{display:flex;gap:28px;align-items:center}
+.hdr__nav a{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:500;line-height:22px;cursor:pointer;color:var(--text);text-decoration:none;border-radius:16px;transition:color var(--dur-base)}
+.hdr__nav a .ico{font-size:18px}
+.hdr__nav a:hover{color:var(--primary)}
+.hdr__nav a.deals{background:#d7306e;color:#fff;padding:5px 12px 5px 14px;font-weight:700;transition:background var(--dur-base)}
+.hdr__nav a.deals:hover{background:#c1275f;color:#fff}
+.search{display:flex;align-items:center;gap:8px;height:44px;width:400px;flex:none;border:1px solid var(--input);border-radius:30px;background:#fff;padding:4px 4px 4px 24px;font-size:16px;cursor:text;transition:border-color var(--dur-base),box-shadow var(--dur-base)}
+.search:hover{border-color:var(--primary)}
+.search span{flex:1}
+.search b{width:36px;height:36px;border-radius:18px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:18px}
+.hdr__sp{flex:1}
+.hdr__acc{display:flex;gap:28px}
+.hdr__acc a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;line-height:18px;cursor:pointer;color:var(--text);transition:color var(--dur-base)}
+.hdr__acc a .ico{font-size:22px}
+.hdr__acc a:hover{color:var(--primary)}
+.crumb{height:40px;background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;align-items:center;padding-left:86px;font-size:13px;line-height:18px;white-space:pre;margin-top:-1px}
+.crumb a{cursor:pointer}
+.crumb a:hover{text-decoration:underline}
+.hdr__m{display:none}
+
+/* ---------- stage / view transitions (Orca: zv-flow-in/out, .3s, push easing, cross-fade with absolute leaver) ---------- */
+#stage{position:relative}
+.view{width:100%}
+.leave{position:absolute;top:0;left:0;right:0;pointer-events:none}
+.enter,.leave{animation-duration:var(--dur-enter);animation-timing-function:var(--ease-push);animation-fill-mode:forwards;will-change:transform,opacity}
+.nav-fwd .enter{animation-name:flowInF}
+.nav-fwd .leave{animation-name:flowOutF}
+.nav-back .enter{animation-name:flowInB}
+.nav-back .leave{animation-name:flowOutB}
+@keyframes flowInF{0%{transform:translateY(var(--translate-md));opacity:0}to{transform:none;opacity:1}}
+@keyframes flowInB{0%{transform:translateY(calc(-1*var(--translate-md)));opacity:0}to{transform:none;opacity:1}}
+@keyframes flowOutF{0%{transform:none;opacity:1}50%{opacity:0}to{transform:translateY(calc(-1*var(--translate-md)));opacity:0}}
+@keyframes flowOutB{0%{transform:none;opacity:1}50%{opacity:0}to{transform:translateY(var(--translate-md));opacity:0}}
+@keyframes answerIn{0%{transform:translateY(var(--translate-answer-in));opacity:0}10%{opacity:0}70%{opacity:1}to{transform:translateY(0)}}
+@keyframes answerSelect{0%{transform:scale(1)}20%{transform:scale(var(--scale-select))}to{transform:scale(1)}}
+@keyframes reveal{0%{opacity:0;transform:translateY(var(--translate-md))}to{opacity:1;transform:none}}
+
+/* ---------- ENTRY ---------- */
+.body{padding:32px 86px 48px;display:flex;flex-direction:column;gap:24px}
+.body h1{font-size:28px;line-height:34px;font-weight:500;white-space:nowrap}
+.cols{display:flex;gap:24px;align-items:flex-start}
+.rail{width:360px;flex:none;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:12px;padding:20px}
+.help{display:flex;flex-direction:column;gap:14px;transition:box-shadow var(--dur-base)}
+.help:hover{box-shadow:var(--shadow-md)}
+.help__in{display:flex;flex-direction:column;gap:16px}
+.help__t{text-align:center;display:flex;flex-direction:column;gap:6px}
+.help__t h2{font-size:24px;line-height:30px;font-weight:700}
+.help__t p{font-size:15px;line-height:21px}
+.help__f{display:flex;justify-content:space-between;align-items:flex-start}
+.help__f div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;line-height:18px;color:var(--muted);text-align:center;width:122px}
+.help__f div:first-child{width:auto}
+.help__f img{width:24px;height:24px}
+.help__hero{width:100%;aspect-ratio:1379/639;object-fit:contain}
+.filters{display:flex;flex-direction:column;gap:14px}
+.filters__h{display:flex;align-items:center;justify-content:space-between}
+.filters__h b{font-size:18px;line-height:24px;font-weight:500}
+.filters__h .btn{height:40px}
+.filters p.l{font-size:14px;line-height:20px;font-weight:500}
+.filters p.l2{font-size:15px;line-height:22px;font-weight:500}
+.pill{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;border:1px solid var(--control);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500;line-height:20px;background:#fff;cursor:pointer;transition:background var(--dur-base),border-color var(--dur-base)}
+.pill .ico{font-size:16px}
+.pill:hover{background:var(--tint);border-color:var(--primary)}
+.tog{display:flex;gap:10px;align-items:center;font-size:14px;line-height:20px;cursor:pointer}
+.tog i{width:52px;height:30px;border-radius:15px;background:#b6bfc6;position:relative;transition:background var(--dur-base)}
+.tog i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform var(--dur-base) ease}
+.tog.on i{background:var(--primary)}
+.tog.on i:after{transform:translateX(22px)}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;line-height:20px;cursor:pointer}
+.chk i{width:22px;height:22px;border:1.5px solid var(--control);border-radius:4px;background:#fff;display:grid;place-items:center;color:#fff;font-size:16px;transition:background var(--dur-fast),border-color var(--dur-fast)}
+.chk:hover i{border-color:var(--primary)}
+.chk.on i{background:var(--primary);border-color:var(--primary)}
+.chk i .ico{opacity:0;stroke-width:2.2}
+.chk.on i .ico{opacity:1}
+.chk.sm span{font-size:14px;color:var(--primary)}
+.results{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;align-items:center;gap:12px}
+.dd{display:flex;align-items:center;gap:8px;height:48px;border:1px solid var(--input);border-radius:8px;background:#fff;padding:0 12px 0 16px;font-size:15px;cursor:pointer;flex:none;transition:border-color var(--dur-base),box-shadow var(--dur-base)}
+.dd:hover{border-color:var(--primary);box-shadow:var(--shadow-sm)}
+.dd span{flex:1}
+.dd .ico{font-size:20px}
+.bar small{font-size:14px;line-height:20px}
+.bar .sp{flex:1}
+.seg{display:flex;border:1px solid var(--input);border-radius:24px;padding:4px;background:#fff}
+.seg button{display:flex;gap:6px;align-items:center;padding:8px 14px;border-radius:20px;font-size:14px;line-height:20px;border:2px solid transparent;transition:background var(--dur-base)}
+.seg button .ico{font-size:16px}
+.seg button.on{border-color:var(--primary)}
+.seg button:not(.on):hover{background:var(--tint)}
+.count{font-size:13px;line-height:18px;color:var(--muted)}
+.row{background:#fff;border-radius:12px;padding:24px;display:flex;gap:28px;align-items:flex-start;transition:box-shadow var(--dur-base)}
+.row:hover{box-shadow:var(--shadow-md)}
+.row__img{width:200px;height:200px;flex:none;display:grid;place-items:center}
+.row__img img{width:190px;height:160px;object-fit:contain}
+.row__d{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.row__d h3{font-size:20px;line-height:27px;font-weight:400}
+.row__d ul{list-style:none;font-size:14px;line-height:24px}
+.row__buy{width:320px;flex:none;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.price{display:flex;gap:8px;align-items:center}
+.price b{font-size:20px;line-height:26px;font-weight:700}
+.price s{text-decoration:none;font-size:15px;line-height:20px;font-weight:500;color:var(--accent)}
+.row__buy p{font-size:14px;line-height:20px}
+.badge{font-size:12px;line-height:16px;padding:4px 8px;border-left:3px solid #f0a04b;background:#fff6ec}
+.badge.p{border-color:var(--primary);background:#f3eefa}
+.row__buy .stock{display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:20px}
+.mrow{display:none}
+
+/* ---------- ADVISOR ---------- */
+.adv{background:#fff;padding:47px 86px 64px;display:flex;flex-direction:column;align-items:center;gap:24px;min-height:calc(100vh - 175px)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%}
+.nav>.l{justify-self:start}.nav>.r{justify-self:end}
+.nav .l,.nav .r{transition:opacity var(--dur-base) ease,visibility var(--dur-base)}
+.nav.first .l,.nav.first .r{opacity:0;visibility:hidden}
+.stp{position:relative;width:640px;height:52px}
+.stp .ln{position:absolute;top:9px;height:2px;width:160px;background:var(--border);transition:background-color var(--dur-base) ease}
+.stp .ln.on{background:var(--primary)}
+.stp .s{position:absolute;top:0;width:160px;margin-left:-80px;text-align:center;border-radius:6px}
+.stp .s .b{display:grid;place-items:center;width:20px;height:20px;margin:0 auto;border-radius:50%;border:1.5px solid var(--control);background:#fff;color:#fff;position:relative;
+  transition:border-color var(--dur-base) ease,background-color var(--dur-base) ease,border-width var(--dur-base) ease}
+.stp .s .b .ico{font-size:14px;stroke-width:2.4;opacity:0;transition:opacity var(--dur-base)}
+.stp .s .b:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--primary);transform:scale(0);transition:transform var(--dur-base) ease}
+.stp .s .t{display:block;margin-top:10px;font-size:13px;line-height:15px;color:var(--muted);transition:color var(--dur-base)}
+.stp .s.cur .b{border:2px solid var(--primary)}
+.stp .s.cur .b:after{transform:scale(1)}
+.stp .s.cur .t{color:var(--text);font-weight:700}
+.stp .s.done .b{background:var(--primary);border-color:var(--primary)}
+.stp .s.done .b .ico{opacity:1}
+.stp .s.done{cursor:pointer}
+.stp .s.done:hover .t{color:var(--primary)}
+.pbar{display:none}
+.flow{position:relative;width:100%;display:flex;justify-content:center}
+.pane{width:100%;display:flex;flex-direction:column;align-items:center;gap:24px}
+.pane h2{font-size:40px;font-weight:700;line-height:normal;text-align:center;max-width:1010px}
+.pane .sub{font-size:20px;color:var(--muted);text-align:center}
+.tiles{display:flex;gap:20px;align-items:flex-start;justify-content:center;width:100%;max-width:1280px}
+.tile{position:relative;background:#fff;border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;width:240px;flex:none;display:flex;flex-direction:column;
+  transition:background-color var(--dur-base) ease,border-color var(--dur-base) ease,box-shadow var(--dur-base) ease,opacity var(--dur-base) ease;-webkit-tap-highlight-color:transparent}
+.tile__img{height:160px;width:100%;position:relative;overflow:hidden;background:#e8e4ef}
+.tile__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile__img img.crop{height:117.6%;width:105.88%;top:-8.8%;max-width:none;inset:auto;left:0}
+.tile__ico{width:56px;height:56px;position:relative;margin:0 auto}
+.tile__ico{color:#242654;transition:color var(--dur-base) ease}
+.tile__ico svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tile:not(.dis):hover .tile__ico,.tile.sel .tile__ico{color:#5832D0}
+.tile__b{padding:14px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;width:100%}
+.tile__n{font-size:18px;line-height:24px;font-weight:700}
+.tile__d{font-size:14px;line-height:20px;color:var(--muted)}
+.tile__d.ghost{color:transparent}
+.tile__c{position:absolute;right:11px;top:11px;width:22px;height:22px;border:1.5px solid var(--primary);border-radius:4px;background:#fff;display:grid;place-items:center;color:#fff;font-size:16px;transition:background-color var(--dur-fast)}
+.tile__c .ico{opacity:0;stroke-width:2.4}
+.tile.tx{height:212px;justify-content:center}
+.tile.tx .tile__b{padding:14px 16px 18px}
+.tile.tb{width:167px;height:208px;justify-content:center}
+/* hover = "active" variant of the Collection tile component (brand tint + 2px primary border) */
+.tile:not(.dis):hover,.tile.sel{background:var(--tint);border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.tile.sel .tile__c{background:var(--primary)}
+.tile.sel .tile__c .ico{opacity:1}
+.tile.dis{opacity:.45;cursor:not-allowed}
+.tile.in{animation:answerIn var(--dur-stagger) var(--ease-overshoot) both;animation-delay:calc(var(--stagger-base) + var(--i)*var(--stagger-inc))}
+.tile.pop{animation:answerSelect var(--dur-select) ease-in-out both}
+.pane--rec .sub{margin-top:0}
+.rec{width:832px;max-width:100%;background:#fff;border:1.5px solid var(--card-border);border-radius:12px;padding:36px 31px;display:flex;flex-direction:column;align-items:center;gap:24px;animation:reveal var(--dur-stagger) ease-out both;transition:box-shadow var(--dur-base)}
+.rec:hover{box-shadow:var(--shadow-md)}
+.rec__top{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:767px}
+.rec__l{width:320px;display:flex;flex-direction:column;gap:32px}
+.rec__l h3{font-size:40px;font-weight:700;line-height:normal}
+.rec__l p.d{font-size:20px;color:var(--muted);line-height:normal}
+.rec__h{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.chip{display:inline-flex;align-items:center;background:var(--tint);color:var(--primary);font-weight:700;font-size:14px;line-height:20px;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.checks{display:flex;flex-direction:column;gap:10px}
+.checks li{list-style:none;display:flex;gap:12px;align-items:center;font-size:20px;line-height:normal;white-space:nowrap}
+.checks li img{width:20px;height:20px}
+.why{display:flex;align-items:center;gap:2px;color:var(--primary);font-weight:600;font-size:20px;cursor:pointer;align-self:flex-start;margin-top:24px;border-radius:4px}
+.why:hover{text-decoration:underline}
+.why .ico{font-size:24px}
+.rec__img{width:360px;height:425px;border-radius:12px;object-fit:cover;flex:none}
+.rec .btn{width:466px;max-width:100%}
+
+/* ---------- RESULTS ---------- */
+.band{background:var(--page);display:flex;align-items:center;gap:24px;padding:24px 86px}
+.band__c{flex:1;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.achip{background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px 16px;font-size:14px;white-space:nowrap}
+.res{background:#fff;padding:36px 86px 64px;display:flex;flex-direction:column;align-items:center;gap:32px}
+.res h2{font-size:40px;font-weight:700;line-height:normal;text-align:center}
+.res .sub{font-size:20px;color:var(--muted);text-align:center}
+.res .sub.inter{font-family:'Inter',sans-serif;font-size:19px;color:#5e6275}
+.cards{display:flex;gap:16px;align-items:flex-start;position:relative;justify-content:center}
+.pc{position:relative;width:328px;flex:none;background:#fff;border:1.5px solid var(--card-border);border-radius:12px;padding:24px 16px;transition:box-shadow var(--dur-base) ease,transform var(--dur-base) ease}
+.pc:hover{box-shadow:var(--shadow-lg)}
+.pc.top{border:2px solid var(--primary)}
+.pc .chip{position:absolute;left:78px;top:-20px}
+.pc__in{width:292px;display:flex;flex-direction:column;gap:40px}
+.pc__cp{display:flex;align-items:center;font-size:20px}
+.pc__cp img{width:38px;height:21px;object-fit:cover}
+.pc__body{display:flex;flex-direction:column;gap:27px}
+.pc__img{position:relative;width:260px;height:194px;overflow:hidden;margin:0 auto}
+.pc__img img{position:absolute;object-fit:cover}
+.pc__nm{font-size:22px;font-weight:700;line-height:normal;min-height:54px;margin-top:35px;margin-bottom:-27px}
+.pc__nm.n{margin-top:0}
+.pc__pr{font-family:'Inter',sans-serif;font-weight:700;font-size:32px;line-height:normal;color:#1b1b2f;margin-top:8px}
+.stars{display:flex;gap:4px;align-items:center;font-family:'Inter',sans-serif;font-size:14px;color:#8b8fa3}
+.stars img{width:17px;height:17px}
+.pc .checks{gap:16px}
+.pc .btn{width:100%}
+.pc.ext .pc__img{margin-bottom:0}
+.buy{background:var(--panel);border-radius:12px;width:1060px;max-width:100%;height:230px;display:grid;grid-template-columns:repeat(4,1fr);padding-top:50px}
+.buy div{display:flex;flex-direction:column;align-items:center;gap:22px;font-weight:700;font-size:18px;line-height:24px;text-align:center;cursor:pointer;height:fit-content;padding:8px;border-radius:12px;transition:background var(--dur-base)}
+.buy div:hover{background:rgba(76,18,161,.06)}
+.buy img{width:48px;height:48px}
+
+/* ---------- MOBILE ---------- */
+@media (max-width:900px){
+  :root{--translate-answer-in:140px}
+  .hdr__util,.hdr__main{display:none}
+  .hdr__m{display:flex;flex-direction:column;gap:8px;padding:12px 0 12px;border-bottom:1px solid var(--border)}
+  .hdr__m .t{display:flex;align-items:center;gap:8px;padding:0 10px 4px 12px}
+  .hdr__m .t img{width:52px;height:52px}
+  .hdr__m .t a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;line-height:14px;cursor:pointer}
+  .hdr__m .t a .ico{font-size:20px}
+  .hdr__m .t .sp{flex:1}
+  .hdr__m .s{display:flex;margin:0 12px;height:44px;align-items:center;background:var(--page);border:1px solid var(--input);border-radius:30px;padding:4px 4px 4px 18px;font-size:15px;gap:8px}
+  .hdr__m .s span{flex:1}
+  .hdr__m .s b{width:36px;height:36px;border-radius:18px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:18px}
+  .promo__in{font-size:12px;line-height:16px;padding:10px 12px}
+  .crumb{padding-left:16px;font-size:12px;overflow:hidden}
+  .body{padding:20px 16px 32px;gap:16px}
+  .body h1{font-size:24px;line-height:30px}
+  .cols{flex-direction:column;align-items:stretch}
+  .rail{width:100%}
+  .rail .filters{display:none}
+  .results .bar,.row{display:none}
+  .results .count{order:-1}
+  .mrow{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:12px;padding:16px}
+  .mrow h3{font-size:18px;line-height:24px;font-weight:400}
+  .mrow .im{display:flex;justify-content:center}
+  .mrow .im img{width:260px;height:180px;object-fit:contain}
+  .mrow ul{list-style:none;font-size:14px;line-height:22px}
+  .mrow p{font-size:14px;line-height:20px}
+  .adv{padding:20px 16px 40px;gap:20px;min-height:calc(100vh - 160px)}
+  .nav{grid-template-columns:auto auto;grid-template-rows:auto auto;row-gap:16px;justify-content:space-between}
+  .nav .stp{display:none}
+  .nav .pbar{display:flex;grid-column:1/-1;grid-row:2;gap:8px;width:100%}
+  .pbar div{flex:1;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:18px;color:var(--muted);min-width:0}
+  .pbar div i{display:block;height:4px;border-radius:2px;background:var(--border);transition:background-color var(--dur-base)}
+  .pbar div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pbar div.on i{background:var(--primary)}
+  .pbar div.cur span{color:var(--text);font-weight:700}
+  .nav .l{grid-row:1;grid-column:1}.nav .r{grid-row:1;grid-column:2}
+  .nav.first .l,.nav.first .r{visibility:hidden}
+  .btn--lg{width:100%}
+  .pane{gap:16px}
+  .pane h2{font-size:28px;line-height:34px}
+  .pane .sub{font-size:16px}
+  .tiles{flex-direction:column;gap:12px;align-items:stretch}
+  .tile,.tile.tb,.tile.tx{width:100%;height:auto;flex-direction:row;align-items:center;gap:12px;padding-right:14px;justify-content:flex-start;border-radius:12px}
+  .tile__img{width:112px;height:92px;flex:none}
+  .tile__b{align-items:flex-start;text-align:left;padding:14px 0;gap:2px;flex:1}
+  .tile__n{font-size:16px;line-height:22px}
+  .tile__d{font-size:13px;line-height:18px}
+  .tile__ico{width:48px;height:48px;margin:0 0 0 14px;flex:none}
+  .tile.tb .tile__b{padding:18px 14px}
+  .tile__d.ghost{display:none}
+  .tile__c{position:static;flex:none}
+  .tile.tx.ic .tile__b{display:grid;grid-template-columns:48px 1fr;column-gap:14px;row-gap:2px;align-items:center;padding:14px;text-align:left}
+  .tile.tx.ic .tile__ico{grid-row:1/3;margin:0}
+  .tile.tx.ic .tile__n,.tile.tx.ic .tile__d{grid-column:2}
+  .rec{padding:20px 16px;gap:20px}
+  .rec__top{flex-direction:column;gap:20px;align-items:stretch}
+  .rec__l{width:100%;gap:20px}
+  .rec__l h3{font-size:32px}
+  .rec__l p.d{font-size:16px}
+  .checks li{font-size:16px;white-space:normal}
+  .why{margin-top:12px;font-size:16px}
+  .rec__img{width:100%;height:280px}
+  .rec__top .rec__img{order:-1}
+  .band{flex-wrap:wrap;padding:16px;gap:12px}
+  .band .l{order:1}.band .r{order:2;margin-left:auto}
+  .band__c{order:3;flex:1 0 100%;justify-content:flex-start}
+  .res{padding:28px 16px 40px;gap:20px}
+  .res h2{font-size:28px;line-height:34px}
+  .res .sub,.res .sub.inter{font-size:16px}
+  .cards{flex-direction:column;align-items:center;gap:28px;width:100%}
+  .pc{width:100%;max-width:400px}
+  .pc.top{margin-top:12px}
+  .pc .chip{left:50%;transform:translateX(-50%)}
+  .pc__in{width:100%}
+  .pc__nm{min-height:0;margin:0}
+  .pc__pr{margin-top:0}
+  .buy{height:auto;grid-template-columns:1fr 1fr;padding:24px 8px;gap:12px 0;width:100%}
+  .buy div{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .enter,.leave,.tile.in,.tile.pop,.rec{animation-duration:.01s!important;animation-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-10a6 6 0 1112 0c0 4.4-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></symbol>
+  <symbol id="i-pound" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 8.2c-.6-.8-1.6-1.2-2.7-1.2-1.7 0-2.9 1.1-2.9 2.8V15c0 .8-.5 1.4-1.2 1.7h8.2M8.2 12.2h5.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.3 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M4 9h16l-1.6 9.5a1.5 1.5 0 01-1.5 1.2H7.1a1.5 1.5 0 01-1.5-1.2L4 9zM9 9l3-5 3 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.6-5.9M20 4v4.5h-4.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plus-box" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></symbol>
+</svg>
+
+<div id="app" data-view="entry">
+  <!-- promo -->
+  <div class="promo" id="promo"><div><div class="promo__in"><span>Take it home today with free order &amp; collect in as little as an hour! Subject to availability</span><button id="promoX" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div></div></div>
+
+  <!-- header -->
+  <header class="hdr">
+    <div class="hdr__util"><a>Help &amp; Support</a><i>•</i><a>Track my order</a><i>•</i><a>Delivery</a><i>•</i><a>Returns</a><i>•</i><a>Spread the cost</a><i>•</i><a>Gift cards</a><i>•</i><a>TechTalk</a><i>•</i><a>Business</a></div>
+    <div class="hdr__main">
+      <img class="hdr__logo" src="assets/logo.svg" alt="Currys">
+      <nav class="hdr__nav">
+        <a>Shop All <svg class="ico"><use href="#i-chev-d"/></svg></a>
+        <a>Services <svg class="ico"><use href="#i-chev-d"/></svg></a>
+        <a class="deals">Deals <svg class="ico"><use href="#i-chev-d"/></svg></a>
+      </nav>
+      <div class="search"><span>Tell us what you're looking for...</span><b><svg class="ico"><use href="#i-search"/></svg></b></div>
+      <div class="hdr__sp"></div>
+      <div class="hdr__acc">
+        <a><svg class="ico"><use href="#i-pin"/></svg>Stores</a>
+        <a><svg class="ico"><use href="#i-pound"/></svg>flexpay</a>
+        <a><svg class="ico"><use href="#i-user"/></svg>Account</a>
+        <a><svg class="ico"><use href="#i-heart"/></svg>Saved</a>
+        <a><svg class="ico"><use href="#i-basket"/></svg>Basket</a>
+      </div>
+    </div>
+    <div class="hdr__m">
+      <div class="t"><img src="assets/logo.svg" alt="Currys"><div class="sp"></div>
+        <a><svg class="ico"><use href="#i-pin"/></svg>Stores</a><a><svg class="ico"><use href="#i-pound"/></svg>flexpay</a><a><svg class="ico"><use href="#i-user"/></svg>Account</a><a><svg class="ico"><use href="#i-heart"/></svg>Saved</a><a><svg class="ico"><use href="#i-basket"/></svg>Basket</a><a><svg class="ico"><use href="#i-menu"/></svg>Menu</a></div>
+      <div class="s"><span>Tell us what you're looking for...</span><b><svg class="ico"><use href="#i-search"/></svg></b></div>
+    </div>
+    <div class="crumb" id="crumb"></div>
+  </header>
+
+  <main id="stage" class="nav-fwd">
+    <!-- 01 ENTRY -->
+    <section class="view" id="v-entry">
+      <div class="body">
+        <h1>Windows 11 laptops</h1>
+        <div class="cols">
+          <aside class="rail">
+            <div class="card help">
+              <div class="help__in">
+                <div class="help__t"><h2>Find the right laptop<br>for your life</h2><p>Answer a few questions, chat about what you need or talk it through with our laptop assistant.</p></div>
+                <div class="help__f">
+                  <div><img src="assets/ico-person.svg" alt=""><span>Personalised<br>recommendations</span></div>
+                  <div><img src="assets/ico-compare.svg" alt=""><span>Compare<br>key features</span></div>
+                  <div><img src="assets/ico-basket.svg" alt=""><span>See options<br>at Currys</span></div>
+                </div>
+                <img class="help__hero" src="assets/hero.png" alt="">
+              </div>
+              <button class="btn btn--primary btn--full" id="start">Let’s get started <svg class="ico"><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="card filters">
+              <div class="filters__h"><b>Filters</b><button class="btn btn--quiet">Clear all (1)</button></div>
+              <p class="l">Applied filters</p>
+              <span class="pill">Windows laptops <svg class="ico"><use href="#i-x"/></svg></span>
+              <div class="tog" data-tog><i></i>Hide out of stock</div>
+              <p class="l2">Delivery and collection</p>
+              <div class="chk" data-chk><i><svg class="ico"><use href="#i-check"/></svg></i><span>Delivery available (79)</span></div>
+              <div class="chk" data-chk><i><svg class="ico"><use href="#i-check"/></svg></i><span>Collect from store (80)</span></div>
+            </div>
+          </aside>
+          <div class="results">
+            <div class="bar">
+              <div class="dd" style="width:300px"><span>Sort By: Best Match</span><svg class="ico"><use href="#i-chev-d"/></svg></div>
+              <div class="dd" style="width:140px"><span>Show: 20</span><svg class="ico"><use href="#i-chev-d"/></svg></div>
+              <small>products per page</small><div class="sp"></div>
+              <div class="seg"><button class="on"><svg class="ico"><use href="#i-menu"/></svg>List</button><button><svg class="ico"><use href="#i-sliders"/></svg>Grid</button></div>
+            </div>
+            <p class="count">274 items</p>
+            <div id="rows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02–05 ADVISOR -->
+    <section class="view adv" id="v-adv" hidden>
+      <div class="nav first" id="nav">
+        <button class="btn btn--secondary l" id="back"><svg class="ico"><use href="#i-chev-l"/></svg>Back</button>
+        <div class="stp" id="stp"></div>
+        <div class="pbar" id="pbar"></div>
+        <button class="btn btn--quiet r" id="restart"><svg class="ico"><use href="#i-refresh"/></svg>Start Over</button>
+      </div>
+      <div class="flow" id="flow"></div>
+    </section>
+
+    <!-- 06 RESULTS -->
+    <section class="view" id="v-res" hidden>
+      <div class="band">
+        <button class="btn btn--secondary l" id="back2"><svg class="ico"><use href="#i-chev-l"/></svg>Back</button>
+        <div class="band__c"><span class="achip">Everyday Productivity</span><span class="achip">Project assignments, research tasks</span><span class="achip">I study on campus</span><span class="achip">£500–£1000</span></div>
+        <button class="btn btn--quiet r" id="restart2"><svg class="ico"><use href="#i-refresh"/></svg>Start Over</button>
+      </div>
+      <div class="res">
+        <h2>Laptops for the Creator Pro Collection</h2>
+        <p class="sub">Here are some great options for you, based on your answers.</p>
+        <div class="cards" id="laps"></div>
+        <h2>Complete your setup</h2>
+        <p class="sub inter">Make the most of your new laptop with these extras.</p>
+        <div class="cards" id="exts"></div>
+        <h2>Helpful ways to buy</h2>
+        <div class="buy">
+          <div><img src="assets/buy1.svg" alt="">Spread the cost</div>
+          <div><img src="assets/buy2.svg" alt="">Trade-in your<br>old device</div>
+          <div><img src="assets/buy3.svg" alt="">Add setup &amp;<br>support</div>
+          <div><img src="assets/buy4.svg" alt="">Delivery or<br>collect in store</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ico=(n,c='')=>`<svg class="ico ${c}"><use href="#i-${n}"/></svg>`;
+
+/* ---------- data ---------- */
+const ROWS=[
+ {name:'ASUS Vivobook 14 X1404MA 14" Laptop - Intel® Core™ 5, 256 GB SSD, Blue',img:'row1.png',price:'£399.00',save:'Save £300.00',monthly:'From £10.01 per month for 48 months*',
+  bullets:['Windows 11','Intel® Core™ 5 320 Processor','RAM: 8 GB / Storage: 256 GB SSD','Full HD screen / 60 Hz','Battery life: Up to 20 hours','Laptop charger sold separately']},
+ {name:'LENOVO Yoga Slim 7 14" Laptop - Intel® Core™ Ultra 5, 512 GB SSD, Seashell',img:'row2.png',price:'£799.00',
+  bullets:['Copilot+ PC: Windows 11 laptops designed for AI','Intel® Core™ Ultra 5 322 Processor','RAM: 16 GB / Storage: 512 GB SSD','Full HD+ OLED screen','Battery life: Up to 31 hours','Laptop charger sold separately']}];
+/* answer icons inlined (stroke = currentColor) so they can change colour on hover / selected */
+const P=(d)=>`<path d="${d}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const SV=(vb,body)=>`<svg viewBox="${vb}" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${body}</svg>`;
+const ICONS={
+ 'backpack.svg':SV('0 0 36.508 49.0681',[
+  'M11.105 9.04468V6.6617C11.105 2.84894 13.488 1.3 18.254 1.3C23.0199 1.3 25.4029 2.84894 25.4029 6.6617V9.04468',
+  'M11.105 9.04468H25.4029C30.7646 9.04468 33.1476 12.0234 33.505 17.3851L35.1731 40.6191C35.5306 45.3851 33.1476 47.7681 28.3816 47.7681H8.12633C3.36037 47.7681 0.977388 45.3851 1.33484 40.6191L3.00292 17.3851C3.36037 12.0234 5.74335 9.04468 11.105 9.04468Z',
+  'M11.104 15.0021L11.104 36.4489','M25.4018 15.0021L25.4018 36.4489',
+  'M6.33909 26.917H30.1689V41.8106C30.1689 43.5979 28.9774 44.7894 27.1902 44.7894H9.31781C7.53058 44.7894 6.33909 43.5979 6.33909 41.8106V26.917Z'].map(P).join('')),
+ 'house.svg':SV('0 0 45.4937 43.1106',P('M1.30004 22.7468L22.7468 1.3L33.4703 12.0234V6.06596H39.4277V17.9809L44.1937 22.7468H40.0234V41.8106H28.7043V27.5128H16.7894V41.8106H5.47025V22.7468H1.30004Z')),
+ 'sofa.svg':SV('0 0 51.9277 37.1532',[
+  'M6.30425 30.4915V35.8532M45.6234 30.4915V35.8532',
+  'M6.30425 23.9383V5.47021C6.30425 3.20638 8.21064 1.3 10.4745 1.3H41.4532C43.717 1.3 45.6234 3.20638 45.6234 5.47021V23.9383',
+  'M6.30425 15.0021H3.08723C2.13404 15.0021 1.3 15.8362 1.3 16.7894V28.7043C1.3 29.6574 2.13404 30.4915 3.08723 30.4915H48.8404C49.7936 30.4915 50.6277 29.6574 50.6277 28.7043V16.7894C50.6277 15.8362 49.7936 15.0021 48.8404 15.0021H45.6234V23.9383H6.30425V15.0021Z'].map(P).join(''))};
+const STEPS=[
+ {label:'Primary Need',title:'What will you mainly use your new laptop for?',sub:'Choose up to 2',multi:true,max:2,tiles:[
+   {n:'Everyday tasks',img:['tile0.png','tile1.png']},{n:'Work &amp; productivity',img:['tile2.png','tile3.png']},{n:'Entertainment &amp; leisure',img:['tile4.png','tile5.png']},
+   {n:'Learning &amp; education',img:['tile6.png','tile7.png'],crop:1},{n:'Creative work',img:['tile8.png','tile9.png']}]},
+ {label:'Travel',title:'Will you be using your laptop on the go?',sub:'This helps us find the right balance of performance and portability',tiles:[
+   {n:'Yes, often',d:'(e.g. commuting,<br>travelling)',ic:'backpack.svg'},{n:'Sometimes',d:'(e.g. between<br>home and work)',ic:'house.svg'},
+   {n:'No, mostly at home',d:'For my everyday projects, school and multitasking',ic:'sofa.svg',ghost:1}]},
+ {label:'Budget',title:"What's your budget range?",sub:'This helps us show you the best options for your needs.',budget:true,tiles:[
+   {n:'Under<br>£500'},{n:'£500 –<br>£800'},{n:'£800 –<br>£1,200'},{n:'£1,200+'}]},
+ {label:'Your recommendations',rec:true,title:'Based on your answers...',sub:'We think the Creator Pro Collection is the best fit for you.'}];
+const LAPS=[
+ {n:'ASUS ProArt P16',img:'lap1.png',st:'left:0;top:5.2px;width:260px;height:174px',c:['AMD Ryzen AI 9','16" OLED display','Great for creative work'],top:1,one:1},
+ {n:'Microsoft Surface<br>Laptop 7',img:'lap2.png',st:'left:0;top:-40.8px;width:260px;height:260px',c:['Snapdragon X Elite','13.8" touchscreen','Ultra-portable design']},
+ {n:'Lenovo Yoga Pro 9',img:'lap3.png',st:'left:0;top:-38.8px;width:260px;height:260px',c:['Intel Core Ultra 9','3K OLED display','Powerful for creators'],one:1}];
+const EXTS=[
+ {n:'Microsoft 365 Personal',img:'ext1.png',st:'left:43px;top:9.2px;width:166px;height:168px',p:'£59.99'},
+ {n:'Laptop bag',img:'ext2.png',st:'left:22px;top:9.2px;width:215px;height:176px',p:'£24.99'},
+ {n:'Microsoft Arc Mouse',img:'ext3.png',st:'left:19px;top:25.2px;width:223px;height:143px',p:'£69.99'}];
+
+/* ---------- static renders ---------- */
+$('#rows').innerHTML=ROWS.map(r=>`
+ <article class="row"><div class="row__img"><img src="assets/${r.img}" alt=""></div>
+  <div class="row__d"><h3>${r.name}</h3><ul>${r.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+   <div class="chk sm" data-chk><i>${ico('check')}</i><span>Compare</span></div></div>
+  <div class="row__buy"><div class="price"><b>${r.price}</b>${r.save?`<s>${r.save}</s>`:''}</div>${r.monthly?`<p>${r.monthly}</p>`:''}
+   <span class="badge">Free next day delivery</span><span class="badge p">Buy now pay within 12 months*</span>
+   <button class="btn btn--bundle">Buy a bundle ${ico('chev-r')}</button>
+   <div class="stock"><span>Available for delivery</span><span>FREE store collection available</span></div>
+   <button class="btn btn--secondary btn--full">View product</button>
+   <button class="btn btn--primary btn--full">${ico('basket')}Add to basket</button></div></article>`).join('')+
+ ROWS.map(r=>`<article class="mrow"><h3>${r.name}</h3><div class="im"><img src="assets/${r.img}" alt=""></div>
+  <div class="price"><b>${r.price}</b>${r.save?`<s>${r.save}</s>`:''}</div>${r.monthly?`<p>${r.monthly}</p>`:''}<span class="badge" style="align-self:flex-start">Free next day delivery</span>
+  <ul>${r.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+  <button class="btn btn--secondary btn--full">View product</button><button class="btn btn--primary btn--full">${ico('basket')}Add to basket</button></article>`).join('');
+
+const stars=`<div class="stars">${'<img src="assets/star.svg" alt="">'.repeat(5)}&nbsp;(128)</div>`;
+const chk=t=>`<li><img src="assets/check2.svg" alt="">${t}</li>`;
+$('#laps').innerHTML=LAPS.map(l=>`<article class="pc ${l.top?'top':''}">${l.top?'<span class="chip">Top recommendation</span>':''}
+ <div class="pc__in"><div class="pc__cp"><img src="assets/copilot.png" alt="">Copilot + PC</div>
+ <div class="pc__body"><div class="pc__img"><img src="assets/${l.img}" style="${l.st}" alt=""></div>
+ <div class="pc__nm">${l.n}</div><div class="pc__pr">£1,299</div>${stars}
+ <ul class="checks">${l.c.map(chk).join('')}</ul><button class="btn btn--primary btn--lg">View details</button></div></div></article>`).join('');
+$('#exts').innerHTML=EXTS.map(e=>`<article class="pc ext"><div class="pc__in"><div class="pc__body"><div class="pc__img"><img src="assets/${e.img}" style="${e.st}" alt=""></div>
+ <div class="pc__nm">${e.n}</div><div class="pc__pr">${e.p}</div><button class="btn btn--primary btn--lg">Add to basket</button></div></div></article>`).join('');
+
+$$('[data-tog]').forEach(t=>t.onclick=()=>t.classList.toggle('on'));
+document.addEventListener('click',e=>{const c=e.target.closest('[data-chk]');if(c)c.classList.toggle('on')});
+
+/* ---------- state + navigation ---------- */
+const S={view:'entry',step:0,ans:[[],[],[]]};
+const stage=$('#stage'), views={entry:$('#v-entry'),adv:$('#v-adv'),res:$('#v-res')};
+const crumb=$('#crumb');
+const setCrumb=last=>crumb.innerHTML=`Home  ›  Computing  ›  Laptops  ›  ${last}`;
+setCrumb('All laptops');
+let locked=false;
+
+function swap(from,to,dir,done){
+  stage.className=dir==='back'?'nav-back':'nav-fwd';
+  window.scrollTo(0,0);
+  to.hidden=false; to.classList.add('enter');
+  if(from){from.classList.add('leave')}
+  let n=0; const fin=()=>{ if(++n<(from?2:1))return;
+    to.classList.remove('enter'); if(from){from.classList.remove('leave');from.hidden=true}
+    locked=false; done&&done()};
+  to.addEventListener('animationend',fin,{once:true});
+  if(from)from.addEventListener('animationend',fin,{once:true});
+}
+function setView(v,dir){
+  const from=views[S.view], to=views[v]; S.view=v; $('#app').dataset.view=v;
+  $('#promo').classList.toggle('is-off',v!=='entry'||promoClosed);
+  setTimeout(()=>setCrumb(v==='entry'?'All laptops':'Find my PC'),dir==='back'?0:150);
+  swap(from,to,dir);
+}
+let promoClosed=false;
+$('#promoX').onclick=()=>{promoClosed=true;$('#promo').classList.add('is-off')};
+
+/* ---------- advisor ---------- */
+function stepper(){
+  const st=$('#stp'); const cols=[80,240,400,560];
+  st.innerHTML=cols.slice(0,3).map((x,i)=>`<i class="ln" style="left:${x}px"></i>`).join('')+
+    STEPS.map((s,i)=>`<div class="s" data-i="${i}" style="left:${cols[i]}px"><span class="b">${ico('check')}</span><span class="t">${s.label}</span></div>`).join('');
+  $('#pbar').innerHTML=STEPS.map((s,i)=>`<div data-i="${i}"><i></i><span>${['Primary need','Travel','Budget','Your matches'][i]}</span></div>`).join('');
+  st.onclick=e=>{const s=e.target.closest('.s.done');if(s&&!locked)goStep(+s.dataset.i)};
+}
+function paintStepper(){
+  $$('#stp .s').forEach((el,i)=>{el.classList.toggle('cur',i===S.step);el.classList.toggle('done',i<S.step)});
+  $$('#stp .ln').forEach((el,i)=>el.classList.toggle('on',i<S.step));
+  $$('#pbar div').forEach((el,i)=>{el.classList.toggle('on',i<=S.step);el.classList.toggle('cur',i===S.step)});
+  $('#nav').classList.toggle('first',S.step===0);
+}
+function pane(i){
+  const s=STEPS[i], p=document.createElement('div'); p.className='pane'+(s.rec?' pane--rec':''); p.dataset.step=i;
+  if(s.rec){
+    p.innerHTML=`<h2>${s.title}</h2><p class="sub">${s.sub}</p>
+    <div class="rec"><div class="rec__top"><div class="rec__l"><div class="rec__h"><span class="chip">Recommended for you</span><h3>Creator Pro</h3>
+    <p class="d">Built for creativity. Powerful performance for photo and video editing, design and content creation.</p></div>
+    <div><ul class="checks">${['High performance processors','Great for creative apps','Vibrant, high-quality displays','Designed for multitasking'].map(chk).join('')}</ul>
+    <div class="why" tabindex="0">Why this collection? ${ico('plus-box')}</div></div></div>
+    <img class="rec__img" src="assets/creator.png" alt=""></div>
+    <button class="btn btn--primary" id="seeRec">See recommended laptops ${ico('arrow')}</button></div>`;
+    return p;
+  }
+  const mq=matchMedia('(max-width:900px)').matches;
+  const tiles=s.tiles.map((t,k)=>{
+    const sel=S.ans[i].includes(k)?' sel':'';
+    let inner='',cls='tile'+sel+' in';
+    if(i===0){const im=t.img;inner=`<div class="tile__img"><img src="assets/${im[0]}" alt=""><img ${t.crop?'class="crop" ':''}src="assets/${im[1]}" alt=""></div><div class="tile__b"><div class="tile__n">${t.n}</div></div><span class="tile__c">${ico('check')}</span>`;}
+    else if(i===1){cls+=' tx ic';inner=`<div class="tile__b"><div class="tile__ico">${ICONS[t.ic]}</div><div class="tile__n">${t.n}</div><div class="tile__d${t.ghost?' ghost':''}">${t.d}</div></div>`;}
+    else{cls+=' tb';inner=`<div class="tile__b"><div class="tile__n">${t.n}</div></div>`;}
+    return `<button class="${cls}" style="--i:${k}" data-k="${k}" aria-pressed="${!!sel}">${inner}</button>`}).join('');
+  p.innerHTML=`<h2>${s.title}</h2><p class="sub">${s.sub}</p><div class="tiles">${tiles}</div><button class="btn btn--primary btn--lg next" ${S.ans[i].length?'':'disabled'}>Next ${ico('arrow')}</button>`;
+  p.querySelectorAll('.tile').forEach(t=>t.addEventListener('animationend',e=>{if(e.animationName==='answerIn')t.classList.remove('in');if(e.animationName==='answerSelect')t.classList.remove('pop')}));
+  return p;
+}
+function syncMax(p,i){
+  const s=STEPS[i]; if(!s.multi)return;
+  p.querySelectorAll('.tile').forEach(t=>t.classList.toggle('dis',!t.classList.contains('sel')&&S.ans[i].length>=s.max));
+}
+const flow=$('#flow');
+function mountStep(i,dir,first){
+  const p=pane(i), old=flow.firstElementChild;
+  syncMax(p,i);
+  if(first){flow.append(p);return}
+  flow.style.minHeight=old?old.offsetHeight+'px':'';
+  flow.append(p);
+  stage.className=dir==='back'?'nav-back':'nav-fwd';
+  p.classList.add('enter'); if(old)old.classList.add('leave');
+  let n=0;const fin=()=>{if(++n<(old?2:1))return;p.classList.remove('enter');old&&old.remove();flow.style.minHeight='';locked=false};
+  p.addEventListener('animationend',fin,{once:true}); old&&old.addEventListener('animationend',fin,{once:true});
+}
+function goStep(i){
+  if(locked||i===S.step)return; locked=true;
+  const dir=i>S.step?'fwd':'back'; S.step=i; paintStepper(); mountStep(i,dir);
+}
+flow.addEventListener('click',e=>{
+  const i=S.step, s=STEPS[i];
+  const t=e.target.closest('.tile');
+  if(t&&!t.classList.contains('dis')&&!locked){
+    const k=+t.dataset.k, a=S.ans[i];
+    if(s.multi){
+      const at=a.indexOf(k); if(at>-1)a.splice(at,1); else if(a.length<s.max)a.push(k);
+      t.classList.toggle('sel',a.includes(k)); t.setAttribute('aria-pressed',a.includes(k));
+      if(a.includes(k)){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
+      syncMax(t.closest('.pane'),i);
+      t.closest('.pane').querySelector('.next').disabled=!a.length;
+    }else{
+      S.ans[i]=[k];
+      t.closest('.pane').querySelectorAll('.tile').forEach(x=>{x.classList.toggle('sel',x===t);x.setAttribute('aria-pressed',x===t)});
+      t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');
+      t.closest('.pane').querySelector('.next').disabled=false;
+      locked=true; setTimeout(()=>{locked=false;goStep(i+1)},380); // single choice → auto-advance after the select pulse
+    }
+    return;
+  }
+  if(e.target.closest('.next')&&!locked){goStep(i+1)}
+  if(e.target.closest('#seeRec')&&!locked){locked=true;setView('res','fwd')}
+});
+function startAssistant(){
+  if(locked)return; locked=true; S.step=0; S.ans=[[],[],[]];
+  flow.innerHTML=''; paintStepper(); mountStep(0,'fwd',true); setView('adv','fwd');
+}
+function restart(){
+  if(locked)return; locked=true; S.step=0; S.ans=[[],[],[]];
+  if(S.view==='res'){flow.innerHTML='';paintStepper();mountStep(0,'back',true);setView('adv','back')}
+  else{locked=false;goStep(0)}
+}
+$('#start').onclick=startAssistant;
+$('#back').onclick=()=>goStep(S.step-1);
+$('#restart').onclick=restart; $('#restart2').onclick=restart;
+$('#back2').onclick=()=>{if(locked)return;locked=true;S.step=3;paintStepper();flow.innerHTML='';mountStep(3,'back',true);setView('adv','back')};
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('why'))e.preventDefault()});
+stepper();
+// desktop design is 1440 wide: scale it down proportionally on narrower laptop windows (mobile layout takes over ≤900px)
+const fit=()=>{const w=innerWidth;$('#app').style.zoom=(w>900&&w<1440)?(w/1440):''};
+addEventListener('resize',fit);fit();
+// debug / deep link:  index.html#2 … #6 jumps to a frame
+const h=+location.hash.slice(1);
+if(h>=2&&h<=6){S.ans=[[1,3],[0],[1]];if(h<=5){S.step=h-2;stage.className='nav-fwd';views.entry.hidden=true;views.adv.hidden=false;S.view='adv';$('#promo').classList.add('is-off');setCrumb('Find my PC');paintStepper();mountStep(S.step,'fwd',true)}else{views.entry.hidden=true;views.res.hidden=false;S.view='res';$('#promo').classList.add('is-off');setCrumb('Find my PC')}}
+})();
+</script>
+</body>
+</html>
