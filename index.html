@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>Find my PC – laptop assistant prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,7 +116,10 @@ img{display:block}
 .help__f div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;line-height:18px;color:var(--muted);text-align:center;width:122px}
 .help__f div:first-child{width:auto}
 .help__f img{width:24px;height:24px}
-.help__hero{width:100%;aspect-ratio:1379/639;object-fit:contain}
+.help__hero{position:relative;width:100%;aspect-ratio:320/148;overflow:hidden}
+.help__hero img{position:absolute}
+.help__hero .help__blobs{left:-17.5%;top:7.2%;width:138.4%;height:auto}
+.help__hero .help__img{inset:0;width:100%;height:100%;object-fit:contain}
 .filters{display:flex;flex-direction:column;gap:14px}
 .filters__h{display:flex;align-items:center;justify-content:space-between}
 .filters__h b{font-size:18px;line-height:24px;font-weight:500}
@@ -240,6 +242,13 @@ img{display:block}
 .why .ico{font-size:24px}
 .rec__img{width:360px;height:425px;border-radius:12px;object-fit:cover;flex:none}
 .rec .btn{width:466px;max-width:100%}
+.rec--two{width:1128px;padding:36px 32px 32px}
+.rec--two .btn{width:100%;max-width:none}
+.rec__cols{display:flex;gap:32px;width:100%;align-items:flex-start}
+.rec__col{flex:1;min-width:0;display:flex;flex-direction:column;gap:24px}
+.rec__col .rec__img{width:100%;height:260px}
+.rec__col .rec__l{width:100%}
+.rec__sep{width:1px;align-self:stretch;background:var(--border);flex:none}
 
 /* ---------- RESULTS ---------- */
 .band{background:var(--page);display:flex;align-items:center;gap:24px;padding:24px 86px}
@@ -250,11 +259,23 @@ img{display:block}
 .res .sub{font-size:20px;color:var(--muted);text-align:center}
 .res .sub.inter{font-family:'Inter',sans-serif;font-size:19px;color:#5e6275}
 .cards{display:flex;gap:16px;align-items:flex-start;position:relative;justify-content:center}
-.pc{position:relative;width:328px;flex:none;background:#fff;border:1.5px solid var(--card-border);border-radius:12px;padding:24px 16px;transition:box-shadow var(--dur-base) ease,transform var(--dur-base) ease}
+.pc{position:relative;width:328px;flex:none;background:#fff;border:1.5px solid var(--card-border);border-radius:12px;overflow:hidden;transition:box-shadow var(--dur-base) ease,transform var(--dur-base) ease}
 .pc:hover{box-shadow:var(--shadow-lg)}
-.pc.top{border:2px solid var(--primary)}
-.pc .chip{position:absolute;left:78px;top:-20px}
-.pc__in{width:292px;display:flex;flex-direction:column;gap:40px}
+.pc.top{border:2px solid var(--primary);box-shadow:0 8px 24px rgba(76,18,161,.22)}
+.pc.top:hover{box-shadow:0 10px 28px rgba(76,18,161,.3)}
+.pc__strip{display:flex;align-items:center;gap:8px;min-height:44px;padding:14px 16px 0}
+.pc.top .pc__strip{background:var(--primary);color:#fff;padding:0 16px;font-weight:700;font-size:14px;line-height:20px}
+.pc__strip .star{width:14px;height:14px;fill:#ffcc33;flex:none}
+.pc__strip .sp{flex:1}
+.bc{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;line-height:16px;font-weight:700;white-space:nowrap}
+.bc i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.bc--cp{background:var(--tint);color:var(--primary)}
+.bc--pp{background:#ddeffd;color:#0b4f8a}
+.pc.top .bc{background:#fff}
+.cards.single{align-items:flex-end}
+.grid{display:flex;flex-direction:column;gap:16px;align-items:center}
+.pc__in{width:292px;margin:24px 16px;display:flex;flex-direction:column;gap:40px}
+.pc__strip+.pc__in{margin-top:12px}
 .pc__cp{display:flex;align-items:center;font-size:20px}
 .pc__cp img{width:38px;height:21px;object-fit:cover}
 .pc__body{display:flex;flex-direction:column;gap:27px}
@@ -338,6 +359,10 @@ img{display:block}
   .why{margin-top:12px;font-size:16px}
   .rec__img{width:100%;height:280px}
   .rec__top .rec__img{order:-1}
+  .rec--two{padding:20px 16px}
+  .rec--two #seeRec{order:-1} /* mobile: the shared button goes to the top, above the two collections */
+  .rec__cols{flex-direction:column;gap:24px}
+  .rec__sep{width:100%;height:1px;align-self:auto}
   .band{flex-wrap:wrap;padding:16px;gap:12px}
   .band .l{order:1}.band .r{order:2;margin-left:auto}
   .band__c{order:3;flex:1 0 100%;justify-content:flex-start}
@@ -346,9 +371,8 @@ img{display:block}
   .res .sub,.res .sub.inter{font-size:16px}
   .cards{flex-direction:column;align-items:center;gap:28px;width:100%}
   .pc{width:100%;max-width:400px}
-  .pc.top{margin-top:12px}
-  .pc .chip{left:50%;transform:translateX(-50%)}
-  .pc__in{width:100%}
+  .cards.single{align-items:center}
+  .pc__in{width:auto}
   .pc__nm{min-height:0;margin:0}
   .pc__pr{margin-top:0}
   .buy{height:auto;grid-template-columns:1fr 1fr;padding:24px 8px;gap:12px 0;width:100%}
@@ -357,6 +381,20 @@ img{display:block}
 @media (prefers-reduced-motion:reduce){
   .enter,.leave,.tile.in,.tile.pop,.rec{animation-duration:.01s!important;animation-delay:0s!important}
 }
+/* ---------- Desktop / Mobile preview switch (outside the design, bottom centre) ---------- */
+.vsw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:1000;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(33,48,56,.88);box-shadow:0 2px 10px rgba(0,0,0,.25);backdrop-filter:blur(6px);opacity:.55;transition:opacity var(--dur-base) ease}
+.vsw:hover,.vsw:focus-within{opacity:1}
+.vsw button{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;line-height:16px;font-weight:600;color:#cfd6db;transition:background var(--dur-base),color var(--dur-base)}
+.vsw button .ico{font-size:14px}
+.vsw button:hover{color:#fff}
+.vsw button.on{background:#fff;color:var(--text)}
+.vsw button:focus-visible{outline-offset:1px}
+.embed .vsw{display:none}
+@media (max-width:900px){.vsw{display:none}}
+.phoneStage{position:fixed;inset:0;z-index:900;background:#dcd8e6;display:none;align-items:center;justify-content:center;padding:20px 20px 64px}
+.phoneStage.on{display:flex}
+.phone{position:relative;width:410px;max-width:100%;height:100%;max-height:880px;border:10px solid #1d1d1f;border-radius:38px;background:#fff;overflow:hidden;box-shadow:0 20px 60px rgba(33,18,70,.28)}
+.phone iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 </style>
 </head>
 <body>
@@ -426,7 +464,7 @@ img{display:block}
                   <div><img src="assets/ico-compare.svg" alt=""><span>Compare<br>key features</span></div>
                   <div><img src="assets/ico-basket.svg" alt=""><span>See options<br>at Currys</span></div>
                 </div>
-                <img class="help__hero" src="assets/hero.png" alt="">
+                <div class="help__hero"><img class="help__blobs" src="assets/blobs.svg" alt=""><img class="help__img" src="assets/hero.png" alt=""></div>
               </div>
               <button class="btn btn--primary btn--full" id="start">Let’s get started <svg class="ico"><use href="#i-arrow"/></svg></button>
             </div>
@@ -473,9 +511,9 @@ img{display:block}
         <button class="btn btn--quiet r" id="restart2"><svg class="ico"><use href="#i-refresh"/></svg>Start Over</button>
       </div>
       <div class="res">
-        <h2>Laptops for the Creator Pro Collection</h2>
+        <h2 id="resH">Laptops for the Creator Pro Collection</h2>
         <p class="sub">Here are some great options for you, based on your answers.</p>
-        <div class="cards" id="laps"></div>
+        <div id="laps"></div>
         <h2>Complete your setup</h2>
         <p class="sub inter">Make the most of your new laptop with these extras.</p>
         <div class="cards" id="exts"></div>
@@ -526,6 +564,17 @@ const STEPS=[
  {label:'Budget',title:"What's your budget range?",sub:'This helps us show you the best options for your needs.',budget:true,tiles:[
    {n:'Under<br>£500'},{n:'£500 –<br>£800'},{n:'£800 –<br>£1,200'},{n:'£1,200+'}]},
  {label:'Your recommendations',rec:true,title:'Based on your answers...',sub:'We think the Creator Pro Collection is the best fit for you.'}];
+/* collections: Creative work → Creator Pro, Work & productivity → Premium Performance (other answers fall back to Creator Pro) */
+const COL={
+ cp:{id:'cp',name:'Creator Pro',img:'creator.png',desc:'Built for creativity. Powerful performance for photo and video editing, design and content creation.',
+     checks:['High performance processors','Great for creative apps','Vibrant, high-quality displays','Designed for multitasking']},
+ pp:{id:'pp',name:'Premium Performance',img:'tile3.png',desc:'For all-day work performance with gaming power.',
+     checks:['All-day work performance','Gaming power when you need it','Copilot+ PC options','Faster ways to work with AI']}};
+const colsFor=ans=>{const s=new Set((ans||[]).map(k=>k===1?'pp':'cp'));if(!s.size)s.add('cp');return ['cp','pp'].filter(x=>s.has(x))};
+const PP_LAPS=[
+ {n:'Microsoft Surface Laptop',price:'£1,199',img:'surface.png',st:'left:0;top:0;width:260px;height:194px;object-fit:contain',c:['13.8" touchscreen','Copilot+ PC performance','All-day work performance'],top:1},
+ {n:'HP OmniBook<br>X Flip',price:'£999',img:'hp.png',st:'left:0;top:0;width:260px;height:194px;object-fit:contain',c:['2-in-1 flip design','Copilot+ PC performance','Gaming power when you need it']},
+ {n:'DELL 14 Plus',price:'£1,299',img:'dell.png',st:'left:0;top:0;width:260px;height:194px;object-fit:contain',c:['14" display','Copilot+ PC performance','Great for everyday work']}];
 const LAPS=[
  {n:'ASUS ProArt P16',img:'lap1.png',st:'left:0;top:5.2px;width:260px;height:174px',c:['AMD Ryzen AI 9','16" OLED display','Great for creative work'],top:1,one:1},
  {n:'Microsoft Surface<br>Laptop 7',img:'lap2.png',st:'left:0;top:-40.8px;width:260px;height:260px',c:['Snapdragon X Elite','13.8" touchscreen','Ultra-portable design']},
@@ -553,11 +602,24 @@ $('#rows').innerHTML=ROWS.map(r=>`
 
 const stars=`<div class="stars">${'<img src="assets/star.svg" alt="">'.repeat(5)}&nbsp;(128)</div>`;
 const chk=t=>`<li><img src="assets/check2.svg" alt="">${t}</li>`;
-$('#laps').innerHTML=LAPS.map(l=>`<article class="pc ${l.top?'top':''}">${l.top?'<span class="chip">Top recommendation</span>':''}
+const starSvg='<svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>';
+const lapCard=(l,colId,showBadge,isTop)=>{
+  const bc=showBadge?`<span class="bc bc--${colId}"><i></i>${COL[colId].name}</span>`:'';
+  const strip=isTop?`<div class="pc__strip">${starSvg}<span>Top recommendation</span><span class="sp"></span>${bc}</div>`:(showBadge?`<div class="pc__strip">${bc}</div>`:'');
+  return `<article class="pc ${isTop?'top':''}">${strip}
  <div class="pc__in"><div class="pc__cp"><img src="assets/copilot.png" alt="">Copilot + PC</div>
  <div class="pc__body"><div class="pc__img"><img src="assets/${l.img}" style="${l.st}" alt=""></div>
- <div class="pc__nm">${l.n}</div><div class="pc__pr">£1,299</div>${stars}
- <ul class="checks">${l.c.map(chk).join('')}</ul><button class="btn btn--primary btn--lg">View details</button></div></div></article>`).join('');
+ <div class="pc__nm">${l.n}</div><div class="pc__pr">${l.price||'£1,299'}</div>${stars}
+ <ul class="checks">${l.c.map(chk).join('')}</ul><button class="btn btn--primary btn--lg">View details</button></div></div></article>`};
+function renderLaps(cols){
+  // one heading for every path; every card carries a badge naming its collection (as in Figma "06a · one collection" and "xx")
+  $('#resH').textContent='Laptops recommended for you';
+  const pick=cols.length>1
+    ? [[LAPS[0],'cp'],[PP_LAPS[1],'pp'],[LAPS[2],'cp']]                      // two collections: mixed list, Creator Pro on top
+    : (cols[0]==='pp'?PP_LAPS:LAPS).map(l=>[l,cols[0]]);                      // one collection: its three laptops
+  $('#laps').innerHTML=`<div class="cards">${pick.map(([l,c],i)=>lapCard(l,c,true,i===0)).join('')}</div>`;
+}
+renderLaps(['cp']);
 $('#exts').innerHTML=EXTS.map(e=>`<article class="pc ext"><div class="pc__in"><div class="pc__body"><div class="pc__img"><img src="assets/${e.img}" style="${e.st}" alt=""></div>
  <div class="pc__nm">${e.n}</div><div class="pc__pr">${e.p}</div><button class="btn btn--primary btn--lg">Add to basket</button></div></div></article>`).join('');
 
@@ -584,6 +646,7 @@ function swap(from,to,dir,done){
   if(from)from.addEventListener('animationend',fin,{once:true});
 }
 function setView(v,dir){
+  if(v==='res')renderLaps(colsFor(S.ans[0]));
   const from=views[S.view], to=views[v]; S.view=v; $('#app').dataset.view=v;
   $('#promo').classList.toggle('is-off',v!=='entry'||promoClosed);
   setTimeout(()=>setCrumb(v==='entry'?'All laptops':'Find my PC'),dir==='back'?0:150);
@@ -609,13 +672,21 @@ function paintStepper(){
 function pane(i){
   const s=STEPS[i], p=document.createElement('div'); p.className='pane'+(s.rec?' pane--rec':''); p.dataset.step=i;
   if(s.rec){
-    p.innerHTML=`<h2>${s.title}</h2><p class="sub">${s.sub}</p>
-    <div class="rec"><div class="rec__top"><div class="rec__l"><div class="rec__h"><span class="chip">Recommended for you</span><h3>Creator Pro</h3>
-    <p class="d">Built for creativity. Powerful performance for photo and video editing, design and content creation.</p></div>
-    <div><ul class="checks">${['High performance processors','Great for creative apps','Vibrant, high-quality displays','Designed for multitasking'].map(chk).join('')}</ul>
-    <div class="why" tabindex="0">Why this collection? ${ico('plus-box')}</div></div></div>
-    <img class="rec__img" src="assets/creator.png" alt=""></div>
-    <button class="btn btn--primary" id="seeRec">See recommended laptops ${ico('arrow')}</button></div>`;
+    const cols=colsFor(S.ans[0]); S.cols=cols;
+    const text=c=>`<div class="rec__l"><div class="rec__h"><span class="chip">Recommended for you</span><h3>${c.name}</h3>
+      <p class="d">${c.desc}</p></div>
+      <div><ul class="checks">${c.checks.map(chk).join('')}</ul><div class="why" tabindex="0">Why this collection? ${ico('plus-box')}</div></div></div>`;
+    if(cols.length>1){
+      const col=c=>`<div class="rec__col"><img class="rec__img" src="assets/${COL[c].img}" alt="">${text(COL[c])}</div>`;
+      p.innerHTML=`<h2>${s.title}</h2><p class="sub">We think these two collections are the best fit for you.</p>
+      <div class="rec rec--two"><div class="rec__cols">${col('cp')}<span class="rec__sep"></span>${col('pp')}</div>
+      <button class="btn btn--primary btn--lg btn--full" id="seeRec">See recommended laptops ${ico('arrow')}</button></div>`;
+    }else{
+      const c=COL[cols[0]];
+      p.innerHTML=`<h2>${s.title}</h2><p class="sub">We think the ${c.name} Collection is the best fit for you.</p>
+      <div class="rec"><div class="rec__top">${text(c)}<img class="rec__img" src="assets/${c.img}" alt=""></div>
+      <button class="btn btn--primary" id="seeRec">See recommended laptops ${ico('arrow')}</button></div>`;
+    }
     return p;
   }
   const mq=matchMedia('(max-width:900px)').matches;
@@ -692,8 +763,32 @@ stepper();
 const fit=()=>{const w=innerWidth;$('#app').style.zoom=(w>900&&w<1440)?(w/1440):''};
 addEventListener('resize',fit);fit();
 // debug / deep link:  index.html#2 … #6 jumps to a frame
-const h=+location.hash.slice(1);
-if(h>=2&&h<=6){S.ans=[[1,3],[0],[1]];if(h<=5){S.step=h-2;stage.className='nav-fwd';views.entry.hidden=true;views.adv.hidden=false;S.view='adv';$('#promo').classList.add('is-off');setCrumb('Find my PC');paintStepper();mountStep(S.step,'fwd',true)}else{views.entry.hidden=true;views.res.hidden=false;S.view='res';$('#promo').classList.add('is-off');setCrumb('Find my PC')}}
+const hm=/^#([2-6])([ab])?$/.exec(location.hash), h=hm?+hm[1]:0; // #5 = one collection (Creator Pro), #5a = two collections, #5b = Premium only (same for #6)
+if(h>=2&&h<=6){S.ans=[hm[2]==='a'?[1,4]:hm[2]==='b'?[1]:[4],[0],[1]];if(h===6)renderLaps(colsFor(S.ans[0]));if(h<=5){S.step=h-2;stage.className='nav-fwd';views.entry.hidden=true;views.adv.hidden=false;S.view='adv';$('#promo').classList.add('is-off');setCrumb('Find my PC');paintStepper();mountStep(S.step,'fwd',true)}else{views.entry.hidden=true;views.res.hidden=false;S.view='res';$('#promo').classList.add('is-off');setCrumb('Find my PC')}}
+})();
+</script>
+
+<div class="phoneStage" id="phoneStage" aria-hidden="true"><div class="phone"></div></div>
+<div class="vsw" id="vsw" role="group" aria-label="Preview size">
+  <button type="button" data-v="desktop" class="on" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Desktop</button>
+  <button type="button" data-v="mobile" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile</button>
+</div>
+<script>
+(()=>{
+  if(/[?&]embed\b/.test(location.search)||self!==top){document.documentElement.classList.add('embed');return}
+  const stage=document.getElementById('phoneStage'), phone=stage.firstElementChild, btns=[...document.querySelectorAll('#vsw button')];
+  let frame=null;
+  const set=v=>{
+    btns.forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    const m=v==='mobile';
+    if(m&&!frame){frame=document.createElement('iframe');frame.title='Mobile preview';frame.src=location.pathname+'?embed'+location.hash;phone.appendChild(frame)}
+    stage.classList.toggle('on',m); stage.setAttribute('aria-hidden',!m);
+    document.documentElement.style.overflow=m?'hidden':'';
+    try{sessionStorage.setItem('vsw',v)}catch(e){}
+  };
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.v)));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('on'))set('desktop')});
+  try{if(sessionStorage.getItem('vsw')==='mobile'&&innerWidth>900)set('mobile')}catch(e){}
 })();
 </script>
 </body>
