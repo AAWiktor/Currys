@@ -241,9 +241,9 @@ img{display:block}
 .why:hover{text-decoration:underline}
 .why .ico{font-size:24px}
 .rec__img{width:360px;height:425px;border-radius:12px;object-fit:cover;flex:none}
-.rec .btn{width:466px;max-width:100%}
+.recBtn{width:466px;max-width:100%}
+.recBtn--two{width:1128px}
 .rec--two{width:1128px;padding:36px 32px 32px}
-.rec--two .btn{width:100%;max-width:none}
 .rec__cols{display:flex;gap:32px;width:100%;align-items:flex-start}
 .rec__col{flex:1;min-width:0;display:flex;flex-direction:column;gap:24px}
 .rec__col .rec__img{width:100%;height:260px}
@@ -360,7 +360,7 @@ img{display:block}
   .rec__img{width:100%;height:280px}
   .rec__top .rec__img{order:-1}
   .rec--two{padding:20px 16px}
-  .rec--two #seeRec{order:-1} /* mobile: the shared button goes to the top, above the two collections */
+  .recBtn,.recBtn--two{width:100%}
   .rec__cols{flex-direction:column;gap:24px}
   .rec__sep{width:100%;height:1px;align-self:auto}
   .band{flex-wrap:wrap;padding:16px;gap:12px}
@@ -370,6 +370,7 @@ img{display:block}
   .res h2{font-size:28px;line-height:34px}
   .res .sub,.res .sub.inter{font-size:16px}
   .cards{flex-direction:column;align-items:center;gap:28px;width:100%}
+  #laps{width:100%}
   .pc{width:100%;max-width:400px}
   .cards.single{align-items:center}
   .pc__in{width:auto}
@@ -679,13 +680,13 @@ function pane(i){
     if(cols.length>1){
       const col=c=>`<div class="rec__col"><img class="rec__img" src="assets/${COL[c].img}" alt="">${text(COL[c])}</div>`;
       p.innerHTML=`<h2>${s.title}</h2><p class="sub">We think these two collections are the best fit for you.</p>
-      <div class="rec rec--two"><div class="rec__cols">${col('cp')}<span class="rec__sep"></span>${col('pp')}</div>
-      <button class="btn btn--primary btn--lg btn--full" id="seeRec">See recommended laptops ${ico('arrow')}</button></div>`;
+      <button class="btn btn--primary btn--lg recBtn recBtn--two" id="seeRec">See recommended laptops ${ico('arrow')}</button>
+      <div class="rec rec--two"><div class="rec__cols">${col('cp')}<span class="rec__sep"></span>${col('pp')}</div></div>`;
     }else{
       const c=COL[cols[0]];
       p.innerHTML=`<h2>${s.title}</h2><p class="sub">We think the ${c.name} Collection is the best fit for you.</p>
-      <div class="rec"><div class="rec__top">${text(c)}<img class="rec__img" src="assets/${c.img}" alt=""></div>
-      <button class="btn btn--primary" id="seeRec">See recommended laptops ${ico('arrow')}</button></div>`;
+      <button class="btn btn--primary btn--lg recBtn" id="seeRec">See recommended laptops ${ico('arrow')}</button>
+      <div class="rec"><div class="rec__top">${text(c)}<img class="rec__img" src="assets/${c.img}" alt=""></div></div>`;
     }
     return p;
   }
