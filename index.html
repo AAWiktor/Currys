@@ -215,6 +215,8 @@ img{display:block}
 .tile__d.ghost{color:transparent}
 .tile__c{position:absolute;right:11px;top:11px;width:22px;height:22px;border:1.5px solid var(--primary);border-radius:4px;background:#fff;display:grid;place-items:center;color:#fff;font-size:16px;transition:background-color var(--dur-fast)}
 .tile__c .ico{opacity:0;stroke-width:2.4}
+.tiles--photo{align-items:stretch}
+.tiles--photo .tile__b{justify-content:flex-start}
 .tile.tx{height:212px;justify-content:center}
 .tile.tx .tile__b{padding:14px 16px 18px}
 .tile.tb{width:167px;height:208px;justify-content:center}
@@ -258,27 +260,32 @@ img{display:block}
 .res h2{font-size:40px;font-weight:700;line-height:normal;text-align:center}
 .res .sub{font-size:20px;color:var(--muted);text-align:center}
 .res .sub.inter{font-family:'Inter',sans-serif;font-size:19px;color:#5e6275}
-.cards{display:flex;gap:16px;align-items:flex-start;position:relative;justify-content:center}
-.pc{position:relative;width:328px;flex:none;background:#fff;border:1.5px solid var(--card-border);border-radius:12px;overflow:hidden;transition:box-shadow var(--dur-base) ease,transform var(--dur-base) ease}
+.cards{display:flex;gap:16px;align-items:stretch;position:relative;justify-content:center}
+.pc{display:flex;flex-direction:column;position:relative;width:328px;flex:none;background:#fff;border:1.5px solid var(--card-border);border-radius:12px;overflow:hidden;transition:box-shadow var(--dur-base) ease,transform var(--dur-base) ease}
 .pc:hover{box-shadow:var(--shadow-lg)}
 .pc.top{border:2px solid var(--primary);box-shadow:0 8px 24px rgba(76,18,161,.22)}
 .pc.top:hover{box-shadow:0 10px 28px rgba(76,18,161,.3)}
 .pc__strip{display:flex;align-items:center;gap:8px;min-height:44px;padding:14px 16px 0}
-.pc.top .pc__strip{background:var(--primary);color:#fff;padding:0 16px;font-weight:700;font-size:14px;line-height:20px}
+.pc__strip--top{background:var(--primary);color:#fff;padding:0 12px;min-height:34px;font-weight:700;font-size:13px;line-height:18px;white-space:nowrap}
+.pc__strip--top+.pc__strip{padding-top:12px;min-height:0}
+.pc__strip--top+.pc__strip+.pc__in{margin-top:12px}
 .pc__strip .star{width:14px;height:14px;fill:#ffcc33;flex:none}
 .pc__strip .sp{flex:1}
 .bc{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;line-height:16px;font-weight:700;white-space:nowrap}
 .bc i{width:8px;height:8px;border-radius:50%;background:currentColor}
 .bc--cp{background:var(--tint);color:var(--primary)}
 .bc--pp{background:#ddeffd;color:#0b4f8a}
-.pc.top .bc{background:#fff}
+.bc--ep{background:#dff3e8;color:#0d6b3f}
+.bc--pg{background:#fde9d6;color:#9a4b00}
+.bc--ce{background:#e8ecef;color:#3b4a55}
 .cards.single{align-items:flex-end}
 .grid{display:flex;flex-direction:column;gap:16px;align-items:center}
-.pc__in{width:292px;margin:24px 16px;display:flex;flex-direction:column;gap:40px}
+.pc__in{width:292px;margin:24px 16px;display:flex;flex-direction:column;gap:40px;flex:1}
 .pc__strip+.pc__in{margin-top:12px}
 .pc__cp{display:flex;align-items:center;font-size:20px}
 .pc__cp img{width:38px;height:21px;object-fit:cover}
-.pc__body{display:flex;flex-direction:column;gap:27px}
+.pc__body{display:flex;flex-direction:column;gap:27px;flex:1}
+.pc__body>.btn{margin-top:auto}  /* all cards in a row share one height; the button sits at the bottom */
 .pc__img{position:relative;width:260px;height:194px;overflow:hidden;margin:0 auto}
 .pc__img img{position:absolute;object-fit:cover}
 .pc__nm{font-size:22px;font-weight:700;line-height:normal;min-height:54px;margin-top:35px;margin-bottom:-27px}
@@ -350,6 +357,8 @@ img{display:block}
   .tile.tx.ic .tile__b{display:grid;grid-template-columns:48px 1fr;column-gap:14px;row-gap:2px;align-items:center;padding:14px;text-align:left}
   .tile.tx.ic .tile__ico{grid-row:1/3;margin:0}
   .tile.tx.ic .tile__n,.tile.tx.ic .tile__d{grid-column:2}
+  .tile.tx.ic .tile__n:only-of-type{grid-row:1/3;align-self:center}
+  .tile.tx.ic .tile__b>.tile__n:nth-child(2):last-child{grid-row:1/3;align-self:center}
   .rec{padding:20px 16px;gap:20px}
   .rec__top{flex-direction:column;gap:20px;align-items:stretch}
   .rec__l{width:100%;gap:20px}
@@ -508,7 +517,7 @@ img{display:block}
     <section class="view" id="v-res" hidden>
       <div class="band">
         <button class="btn btn--secondary l" id="back2"><svg class="ico"><use href="#i-chev-l"/></svg>Back</button>
-        <div class="band__c"><span class="achip">Everyday Productivity</span><span class="achip">Project assignments, research tasks</span><span class="achip">I study on campus</span><span class="achip">£500–£1000</span></div>
+        <div class="band__c"><span class="achip">Everyday Productivity</span><span class="achip">Project assignments, research tasks</span><span class="achip">I study on campus</span><span class="achip">$500–$1000</span></div>
         <button class="btn btn--quiet r" id="restart2"><svg class="ico"><use href="#i-refresh"/></svg>Start Over</button>
       </div>
       <div class="res">
@@ -537,12 +546,13 @@ const ico=(n,c='')=>`<svg class="ico ${c}"><use href="#i-${n}"/></svg>`;
 
 /* ---------- data ---------- */
 const ROWS=[
- {name:'ASUS Vivobook 14 X1404MA 14" Laptop - Intel® Core™ 5, 256 GB SSD, Blue',img:'row1.png',price:'£399.00',save:'Save £300.00',monthly:'From £10.01 per month for 48 months*',
+ {name:'ASUS Vivobook 14 X1404MA 14" Laptop - Intel® Core™ 5, 256 GB SSD, Blue',img:'row1.png',price:'$399.00',save:'Save $300.00',monthly:'From $10.01 per month for 48 months*',
   bullets:['Windows 11','Intel® Core™ 5 320 Processor','RAM: 8 GB / Storage: 256 GB SSD','Full HD screen / 60 Hz','Battery life: Up to 20 hours','Laptop charger sold separately']},
- {name:'LENOVO Yoga Slim 7 14" Laptop - Intel® Core™ Ultra 5, 512 GB SSD, Seashell',img:'row2.png',price:'£799.00',
+ {name:'LENOVO Yoga Slim 7 14" Laptop - Intel® Core™ Ultra 5, 512 GB SSD, Seashell',img:'row2.png',price:'$799.00',
   bullets:['Copilot+ PC: Windows 11 laptops designed for AI','Intel® Core™ Ultra 5 322 Processor','RAM: 16 GB / Storage: 512 GB SSD','Full HD+ OLED screen','Battery life: Up to 31 hours','Laptop charger sold separately']}];
 /* answer icons inlined (stroke = currentColor) so they can change colour on hover / selected */
 const P=(d)=>`<path d="${d}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const R=(x,y,w,h,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>`;
 const SV=(vb,body)=>`<svg viewBox="${vb}" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${body}</svg>`;
 const ICONS={
  'backpack.svg':SV('0 0 36.508 49.0681',[
@@ -554,36 +564,128 @@ const ICONS={
  'sofa.svg':SV('0 0 51.9277 37.1532',[
   'M6.30425 30.4915V35.8532M45.6234 30.4915V35.8532',
   'M6.30425 23.9383V5.47021C6.30425 3.20638 8.21064 1.3 10.4745 1.3H41.4532C43.717 1.3 45.6234 3.20638 45.6234 5.47021V23.9383',
-  'M6.30425 15.0021H3.08723C2.13404 15.0021 1.3 15.8362 1.3 16.7894V28.7043C1.3 29.6574 2.13404 30.4915 3.08723 30.4915H48.8404C49.7936 30.4915 50.6277 29.6574 50.6277 28.7043V16.7894C50.6277 15.8362 49.7936 15.0021 48.8404 15.0021H45.6234V23.9383H6.30425V15.0021Z'].map(P).join(''))};
-const STEPS=[
- {label:'Primary Need',title:'What will you mainly use your new laptop for?',sub:'Choose up to 2',multi:true,max:2,tiles:[
-   {n:'Everyday tasks',img:['tile0.png','tile1.png']},{n:'Work &amp; productivity',img:['tile2.png','tile3.png']},{n:'Entertainment &amp; leisure',img:['tile4.png','tile5.png']},
-   {n:'Learning &amp; education',img:['tile6.png','tile7.png'],crop:1},{n:'Creative work',img:['tile8.png','tile9.png']}]},
- {label:'Travel',title:'Will you be using your laptop on the go?',sub:'This helps us find the right balance of performance and portability',tiles:[
-   {n:'Yes, often',d:'(e.g. commuting,<br>travelling)',ic:'backpack.svg'},{n:'Sometimes',d:'(e.g. between<br>home and work)',ic:'house.svg'},
-   {n:'No, mostly at home',d:'For my everyday projects, school and multitasking',ic:'sofa.svg',ghost:1}]},
- {label:'Budget',title:"What's your budget range?",sub:'This helps us show you the best options for your needs.',budget:true,tiles:[
-   {n:'Under<br>£500'},{n:'£500 –<br>£800'},{n:'£800 –<br>£1,200'},{n:'£1,200+'}]},
- {label:'Your recommendations',rec:true,title:'Based on your answers...',sub:'We think the Creator Pro Collection is the best fit for you.'}];
-/* collections: Creative work → Creator Pro, Work & productivity → Premium Performance (other answers fall back to Creator Pro) */
+  'M6.30425 15.0021H3.08723C2.13404 15.0021 1.3 15.8362 1.3 16.7894V28.7043C1.3 29.6574 2.13404 30.4915 3.08723 30.4915H48.8404C49.7936 30.4915 50.6277 29.6574 50.6277 28.7043V16.7894C50.6277 15.8362 49.7936 15.0021 48.8404 15.0021H45.6234V23.9383H6.30425V15.0021Z'].map(P).join('')),
+ /* new line icons drawn in the same style as the three above (2.6 stroke, round caps) for the "Work & productivity" path */
+ 'browse':SV('0 0 52 44',R(1.3,1.3,49.4,41.4,5)+P('M1.3 12H50.7')+R(12,19,28,17,2.5)+P('M12.5 20.5L26 29.5L39.5 20.5')),
+ 'stream':SV('0 0 52 44',R(1.3,1.3,49.4,33,5)+P('M21 11.5V24.5L32 18Z')+P('M26 34.3V41M16 41.7H36')),
+ 'multi':SV('0 0 52 44',P('M11 12V6.3C11 3.5 13.3 1.3 16 1.3H45.7C48.5 1.3 50.7 3.5 50.7 6.3V24.7C50.7 27.5 48.5 29.7 45.7 29.7H38')+R(1.3,12,36.7,30,4.5)+P('M1.3 20H38')),
+ 'desk':SV('0 0 52 44',R(10,1.3,32,21,3.5)+P('M26 22.3V28.5M1.3 28.5H50.7M6 28.5V42M46 28.5V42')),
+ 'both':SV('0 0 52 44',P('M6 14H44M36.5 6.5L44 14L36.5 21.5')+P('M46 30H8M15.5 22.5L8 30L15.5 37.5')),
+ 'cloud':SV('0 0 52 40',P('M14.5 35.5C8 35.5 3.5 31 3.5 25.5C3.5 20.2 8 15.8 14 15.6C15.5 8.5 21.5 4 28.5 4C36.5 4 43 10 43.5 17.5C48 18.5 50.5 22 50.5 26C50.5 31.5 46.5 35.5 41 35.5Z')),
+ 'drive':SV('0 0 52 40',R(1.3,6,49.4,28,6)+P('M1.3 22H50.7M9 28H21')+'<circle cx="41" cy="28" r="1.8" stroke="currentColor" stroke-width="2.6"/>')};
+/* ---- more line icons (same style: 2.6 stroke, round caps) for the Microsoft Collections question paths ---- */
+const CC=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="currentColor" stroke-width="2.6"/>`;
+const V='0 0 52 44';
+Object.assign(ICONS,{
+ 'meet':SV(V,R(1.3,8,34,28,5)+P('M35.3 17L50.7 10V34L35.3 27')),
+ 'docs':SV(V,P('M10 1.3H33L43 11.3V42.7H10Z')+P('M33 1.3V11.3H43')+P('M17 21H36M17 28H36M17 35H28')),
+ 'code':SV(V,P('M17 10L4 22L17 34')+P('M35 10L48 22L35 34')+P('M30 5L22 39')),
+ 'imgedit':SV(V,R(1.3,4,49.4,36,4)+CC(14,15,3.5)+P('M1.3 32L16 20L27 29L34 23L50.7 36')),
+ 'other':SV(V,R(1.3,6,49.4,32,6)+CC(15,22,1.6)+CC(26,22,1.6)+CC(37,22,1.6)),
+ 'office':SV(V,P('M8 42.7V4.5C8 2.7 9.4 1.3 11.2 1.3H31C32.8 1.3 34.3 2.7 34.3 4.5V42.7')+P('M34.3 16H41.5C43.3 16 44.7 17.4 44.7 19.2V42.7')+P('M1.3 42.7H50.7')+P('M15 11H27M15 19H27M15 27H27')+P('M17 42.7V35H25V42.7')),
+ 'campus':SV(V,P('M26 3L50.7 15.5L26 28L1.3 15.5Z')+P('M11 21V32C11 35 17.8 38.5 26 38.5C34.2 38.5 41 35 41 32V21')+P('M50.7 15.5V28')),
+ 'book':SV(V,P('M26 10C20 5 10 4.5 2 6V36C10 34.5 20 35 26 40C32 35 42 34.5 50 36V6C42 4.5 32 5 26 10Z')+P('M26 10V40')),
+ 'research':SV(V,P('M4 1.3H24L32 9.3V16M4 1.3V38H18')+P('M10 14H22M10 22H17')+CC(33,29,8)+P('M39 35L48 43')),
+ 'pencil':SV(V,P('M5 39L8.5 27.5L33 3L42 12L17.5 36.5Z')+P('M28 8L37 17M5 39L16 35')),
+ 'mix':SV(V,R(3,3,18,15,3)+R(31,3,18,15,3)+R(3,26,18,15,3)+R(31,26,18,15,3)),
+ 'camera':SV(V,P('M1.3 12C1.3 9.8 3 8 5.3 8H13L16.5 3H35.5L39 8H46.7C49 8 50.7 9.8 50.7 12V37C50.7 39.2 49 41 46.7 41H5.3C3 41 1.3 39.2 1.3 37Z')+CC(26,24,8.5)),
+ 'design':SV(V,P('M26 1.3L40 18L33 36H19L12 18Z')+P('M26 22V36')+CC(26,17,2.5)+P('M14 42.7H38')),
+ 'mic':SV(V,P('M20 4C20 2.5 21.2 1.3 22.7 1.3H29.3C30.8 1.3 32 2.5 32 4V22C32 24.9 29.2 27 26 27C22.8 27 20 24.9 20 22Z')+P('M12 20V22C12 29.7 18.3 36 26 36C33.7 36 40 29.7 40 22V20M26 36V42.7M18 42.7H34')),
+ 'headphones':SV(V,P('M5 30V22C5 11.5 14.5 3 26 3C37.5 3 47 11.5 47 22V30')+R(1.3,28,10,14,3.5)+R(40.7,28,10,14,3.5)),
+ 'trophy':SV(V,P('M14 3H38V19C38 26 32.7 30 26 30C19.3 30 14 26 14 19Z')+P('M14 8H5C5 17 8.5 21 14 21M38 8H47C47 17 43.5 21 38 21')+P('M26 30V38M17 42.7H35M20 38H32')),
+ 'crown':SV(V,P('M3 32L1.3 10L14 21L26 4L38 21L50.7 10L49 32Z')+P('M3 40H49')),
+ 'dice':SV(V,R(8,3,36,38,7)+CC(18,13,1.6)+CC(34,13,1.6)+CC(26,22,1.6)+CC(18,31,1.6)+CC(34,31,1.6)),
+ 'gamepad':SV(V,P('M13 9H39C46 9 50.7 15 50.7 22L49 36C48.5 40 45 41.5 42 40L35 35H17L10 40C7 41.5 3.5 40 3 36L1.3 22C1.3 15 6 9 13 9Z')+P('M13 20H23M18 15V25')+CC(35,17,1.4)+CC(41,23,1.4)),
+ 'chat':SV(V,P('M4 3H44C46.2 3 48 4.8 48 7V27C48 29.2 46.2 31 44 31H20L10 40V31H4C1.8 31 1.3 29.2 1.3 27V7C1.3 4.8 1.8 3 4 3Z')+P('M13 13H36M13 21H27')),
+ 'record':SV(V,CC(26,22,19)+CC(26,22,7)),
+ 'bars1':SV(V,R(6,14,40,16,3.5)),
+ 'bars2':SV(V,R(6,6,40,13,3.5)+R(6,25,40,13,3.5)),
+ 'bars3':SV(V,R(6,2,40,11,3)+R(6,17,40,11,3)+R(6,32,40,11,3)),
+ 'unsure':SV(V,CC(26,22,19)+P('M20 17C20 13.5 22.5 11.5 26 11.5C29.5 11.5 32 13.5 32 17C32 21.5 26 21.5 26 27')+CC(26,33,0.9))
+});
+
+/* ---- Collections (from "Microsoft Collections – Help Me Choose mappings") ---- */
+const PH='left:0;top:0;width:260px;height:194px;object-fit:contain';
 const COL={
- cp:{id:'cp',name:'Creator Pro',img:'creator.png',desc:'Built for creativity. Powerful performance for photo and video editing, design and content creation.',
+ pp:{id:'pp',name:'Premium Performance',img:'tile3.png',q1img:['tile2.png','tile3.png'],q1d:'I want all day performance for work and gaming',
+     desc:'For all-day work performance with gaming power.',
+     checks:['All-day work performance','Gaming power when you need it','Copilot+ PC options','Faster ways to work with AI']},
+ ep:{id:'ep',name:'Everyday Productivity',img:'tile1.png',q1img:['tile0.png','tile1.png'],q1d:'For my everyday projects, school and multitasking',
+     desc:'For everyday projects, school and multitasking.',
+     checks:['Reliable for everyday projects','Great for school and multitasking','Smooth, responsive performance','Portable for home or campus']},
+ cp:{id:'cp',name:'Creator Pro',img:'creator.png',q1img:['tile8.png','tile9.png'],q1d:'I want to create and design using advanced apps',
+     desc:'Built for creativity. Powerful performance for photo and video editing, design and content creation.',
      checks:['High performance processors','Great for creative apps','Vibrant, high-quality displays','Designed for multitasking']},
- pp:{id:'pp',name:'Premium Performance',img:'tile3.png',desc:'For all-day work performance with gaming power.',
-     checks:['All-day work performance','Gaming power when you need it','Copilot+ PC options','Faster ways to work with AI']}};
-const colsFor=ans=>{const s=new Set((ans||[]).map(k=>k===1?'pp':'cp'));if(!s.size)s.add('cp');return ['cp','pp'].filter(x=>s.has(x))};
-const PP_LAPS=[
- {n:'Microsoft Surface Laptop',price:'£1,199',img:'surface.png',st:'left:0;top:0;width:260px;height:194px;object-fit:contain',c:['13.8" touchscreen','Copilot+ PC performance','All-day work performance'],top:1},
- {n:'HP OmniBook<br>X Flip',price:'£999',img:'hp.png',st:'left:0;top:0;width:260px;height:194px;object-fit:contain',c:['2-in-1 flip design','Copilot+ PC performance','Gaming power when you need it']},
- {n:'DELL 14 Plus',price:'£1,299',img:'dell.png',st:'left:0;top:0;width:260px;height:194px;object-fit:contain',c:['14" display','Copilot+ PC performance','Great for everyday work']}];
+ pg:{id:'pg',name:'Power Gaming',img:'tile5.png',q1img:['tile4.png','tile5.png'],q1d:'I want high performance for gaming and beyond',
+     desc:'High performance for gaming and beyond.',
+     checks:['High performance for gaming and beyond','Dedicated graphics','Fast, smooth displays','Room for your game library']},
+ ce:{id:'ce',name:'Core Essentials',img:'tile7.png',q1img:['tile6.png','tile7.png'],crop:1,q1d:'For all my browsing, email and streaming needs',
+     desc:'For daily browsing, email and streaming.',
+     checks:['Great for browsing and email','Easy streaming and video calls','Everyday value','Simple and dependable']}};
+const Q1_ORDER=['pp','ep','cp','pg','ce'];      // order of the answers in question 1
+const PRIO=['cp','pp','ep','pg','ce'];          // order collections are shown when two are picked
+const colsFor=ans=>{const s=new Set((ans||[]).map(k=>Q1_ORDER[k]));if(!s.size)s.add('cp');return PRIO.filter(x=>s.has(x))};
+
+/* ---- questions ---- */
+const T=(n,ic)=>({n,ic});
+const QS={
+ pp_t:{label:'Work tasks',m:'Tasks',title:'What daily tasks do you do at work?',sub:'Choose all that apply',multi:true,tiles:[T('Meetings and emails','meet'),T('Documents and spreadsheets','docs'),T('Coding','code'),T('Image editing and design tasks','imgedit'),T('Other tasks','other')]},
+ pp_w:{label:'Workplace',m:'Where',title:'Where do you work most often?',sub:'This helps us find the right size and weight',tiles:[T('I work from home','house.svg'),T('I work at the office','office'),T('I have a hybrid setup','both')]},
+ ep_t:{label:'Typical day',m:'Tasks',title:'What will your typical day look like?',sub:'Choose all that apply',multi:true,tiles:[T('Online lectures and courses','book'),T('Project assignments, research tasks','research'),T('Programming and design projects','pencil'),T('A mix of everything','mix')]},
+ ep_w:{label:'Study place',m:'Where',title:'Where will you study the most?',sub:'This helps us find the right size and weight',tiles:[T('I study at home','house.svg'),T('I study on campus','campus'),T('I split time between home and campus','both')]},
+ cp_t:{label:'Creative tasks',m:'Tasks',title:'What creative tasks do you do?',sub:'Choose all that apply',multi:true,tiles:[T('Editing photos and videos','camera'),T('Graphic design','design'),T('Content creation','mic'),T('Music producer','headphones'),T('Coding','code')]},
+ cp_w:{label:'Usage',m:'Where',title:'Where will you use your laptop the most?',sub:'This helps us find the right size and weight',tiles:[T('At home','house.svg'),T('On the go','backpack.svg'),T('I split time between home and on the go','both')]},
+ pg_g:{label:'Games',m:'Games',title:'What type of games do you play?',sub:'Choose all that apply',multi:true,tiles:[T('Competitive/Esports','trophy'),T('AAA / Story based games','crown'),T('I play a mix of everything','dice')]},
+ pg_o:{label:'Besides gaming',m:'Besides',title:'What else do you do besides gaming?',sub:'Choose all that apply',multi:true,tiles:[T('Just gaming','gamepad'),T('I chat online or listen to music','chat'),T('I stream and record my gameplay','record')]},
+ pg_n:{label:'Game library',m:'Library',title:'How many games do you have installed at once?',sub:'This helps us find the right amount of storage',tiles:[T('I install only a few games','bars1'),T('I install a moderate amount of games','bars2'),T('I install lots of games','bars3'),T('I am not sure','unsure')]},
+ ce_t:{label:'Daily tasks',m:'Tasks',title:'What daily tasks do you perform?',sub:'Choose all that apply',multi:true,tiles:[T('Browsing online and emails','browse'),T('Streaming and video calls','stream'),T('Multitasking across different apps','multi')]},
+ ce_w:{label:'Usage',m:'Where',title:'Where will you use your laptop the most?',sub:'This helps us find the right size and weight',tiles:[T('At a desk','desk'),T('Around the house','house.svg'),T('A bit of both','both')]},
+ any_w:{label:'Usage',m:'Where',title:'Where will you use your laptop the most?',sub:'This helps us find the right size and weight',tiles:[T('At home','house.svg'),T('On the go','backpack.svg'),T('I split time between home and on the go','both')]},
+ files:{label:'Files',m:'Files',title:'Where do you usually keep your files?',sub:'This helps us find the right amount of storage',tiles:[T('Online cloud services','cloud'),T('On the hard drive','drive')]},
+ budget:{kind:'text',label:'Budget',m:'Budget',title:'If any, what is your budget?',sub:'Not sure yet? Choose “I am not sure yet”.',tiles:[{n:'Less than<br>$500'},{n:'$500 –<br>$1,000'},{n:'$1,000 –<br>$1,500'},{n:'Over<br>$1,500'},{n:'I am not<br>sure yet'}]}};
+Object.values(QS).forEach(q=>{q.kind=q.kind||'icon'});
+QS.ep_t2={...QS.ep_t,title:'What type of tasks do you do?'};
+const ROUTES={pp:['pp_t','pp_w','files','budget'],ep:['ep_t','ep_w','files','budget'],cp:['cp_t','cp_w','files'],pg:['pg_g','pg_o','pg_n','budget'],ce:['ce_t','ce_w','files','budget']};
+const TWO_TASKS={ce:'ce_t',ep:'ep_t2',pp:'pp_t',cp:'cp_t',pg:'pg_g'};   // two-collection path: one task question per picked collection, in this order
+const Q1={kind:'photo',label:'Primary Need',m:'Primary need',title:'What will you mainly use your new laptop for?',sub:'Choose up to 2',multi:true,max:2,
+  tiles:Q1_ORDER.map(id=>({id,n:COL[id].name,d:COL[id].q1d,img:COL[id].q1img,crop:COL[id].crop}))};
+const REC={label:'Your recommendations',m:'Matches',rec:true,title:'Based on your answers...'};
+/* Q1 decides the path: one collection → its own questions; two → one task question per collection + where + budget */
+function buildSteps(ans0){
+  const ids=(ans0||[]).map(k=>Q1_ORDER[k]);
+  if(ids.length===1)return [Q1,...ROUTES[ids[0]].map(k=>QS[k]),REC];
+  if(ids.length===2){const tasks=['ce','ep','pp','cp','pg'].filter(c=>ids.includes(c)).map(c=>QS[TWO_TASKS[c]]);return [Q1,...tasks,QS.any_w,QS.budget,REC]}
+  return [Q1,{label:'Tasks',m:'Tasks'},{label:'Usage',m:'Where'},QS.budget,REC];   // placeholder until Q1 is answered
+}
+let STEPS=buildSteps([]);
+const resetAns=()=>Array.from({length:9},()=>[]);
+/* laptops per collection: names from the device lists in the document; prices, specs and (grey) images are placeholders unless a photo exists */
+const PIMG='lap-placeholder.svg';
 const LAPS=[
- {n:'ASUS ProArt P16',img:'lap1.png',st:'left:0;top:5.2px;width:260px;height:174px',c:['AMD Ryzen AI 9','16" OLED display','Great for creative work'],top:1,one:1},
+ {n:'ASUS ProArt P16',img:'lap1.png',st:'left:0;top:5.2px;width:260px;height:174px',c:['AMD Ryzen AI 9','16" OLED display','Great for creative work']},
  {n:'Microsoft Surface<br>Laptop 7',img:'lap2.png',st:'left:0;top:-40.8px;width:260px;height:260px',c:['Snapdragon X Elite','13.8" touchscreen','Ultra-portable design']},
- {n:'Lenovo Yoga Pro 9',img:'lap3.png',st:'left:0;top:-38.8px;width:260px;height:260px',c:['Intel Core Ultra 9','3K OLED display','Powerful for creators'],one:1}];
+ {n:'Lenovo Yoga Pro 9',img:'lap3.png',st:'left:0;top:-38.8px;width:260px;height:260px',c:['Intel Core Ultra 9','3K OLED display','Powerful for creators']}];
+const PP_LAPS=[
+ {n:'Microsoft Surface Laptop',price:'$1,199',img:'surface.png',st:PH,c:['13.8" touchscreen','Copilot+ PC performance','All-day work performance']},
+ {n:'HP OmniBook<br>X Flip',price:'$999',img:'hp.png',st:PH,c:['2-in-1 flip design','Copilot+ PC performance','Gaming power when you need it']},
+ {n:'DELL 14 Plus',price:'$1,299',img:'dell.png',st:PH,c:['14" display','Copilot+ PC performance','Great for everyday work']}];
+const EP_LAPS=[
+ {n:'Dell XPS 13',price:'$1,099',img:PIMG,st:PH,c:['13" display','Smooth everyday performance','Great for study and multitasking']},
+ {n:'HP OmniBook 5',price:'$849',img:PIMG,st:PH,c:['14" display','Reliable for everyday projects','Portable for home or campus']},
+ {n:'Lenovo IdeaPad<br>Slim 5',price:'$799',img:PIMG,st:PH,c:['14" display','Smooth multitasking','All-day everyday use']}];
+const PG_LAPS=[
+ {n:'Asus ROG Zephyrus G',price:'$1,499',img:PIMG,st:PH,c:['Dedicated graphics','High refresh-rate display','Slim gaming design']},
+ {n:'Lenovo Legion 5',price:'$1,199',img:PIMG,st:PH,c:['Dedicated graphics','Fast, smooth display','Built for gaming and beyond']},
+ {n:'HP Victus',price:'$899',img:PIMG,st:PH,c:['Dedicated graphics','Room for your game library','Great entry-level gaming']}];
+const CE_LAPS=[
+ {n:'Acer Aspire Go',price:'$449',img:PIMG,st:PH,c:['Great for browsing and email','Easy streaming','Everyday value']},
+ {n:'HP OmniBook 3',price:'$549',img:PIMG,st:PH,c:['Great for browsing and email','Video calls made easy','Simple and dependable']},
+ {n:'Lenovo IdeaPad<br>1 15',price:'$399',img:PIMG,st:PH,c:['15" display','Easy streaming','Budget friendly']}];
+const LAPSBY={cp:LAPS,pp:PP_LAPS,ep:EP_LAPS,pg:PG_LAPS,ce:CE_LAPS};
 const EXTS=[
- {n:'Microsoft 365 Personal',img:'ext1.png',st:'left:43px;top:9.2px;width:166px;height:168px',p:'£59.99'},
- {n:'Laptop bag',img:'ext2.png',st:'left:22px;top:9.2px;width:215px;height:176px',p:'£24.99'},
- {n:'Microsoft Arc Mouse',img:'ext3.png',st:'left:19px;top:25.2px;width:223px;height:143px',p:'£69.99'}];
+ {n:'Microsoft 365 Personal',img:'ext1.png',st:'left:43px;top:9.2px;width:166px;height:168px',p:'$59.99'},
+ {n:'Laptop bag',img:'ext2.png',st:'left:22px;top:9.2px;width:215px;height:176px',p:'$24.99'},
+ {n:'Microsoft Arc Mouse',img:'ext3.png',st:'left:19px;top:25.2px;width:223px;height:143px',p:'$69.99'}];
 
 /* ---------- static renders ---------- */
 $('#rows').innerHTML=ROWS.map(r=>`
@@ -606,21 +708,28 @@ const chk=t=>`<li><img src="assets/check2.svg" alt="">${t}</li>`;
 const starSvg='<svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>';
 const lapCard=(l,colId,showBadge,isTop)=>{
   const bc=showBadge?`<span class="bc bc--${colId}"><i></i>${COL[colId].name}</span>`:'';
-  const strip=isTop?`<div class="pc__strip">${starSvg}<span>Top recommendation</span><span class="sp"></span>${bc}</div>`:(showBadge?`<div class="pc__strip">${bc}</div>`:'');
+  // top card: slim primary band ("Top recommendation") with the collection badge underneath; other cards: just the badge row
+  const strip=(isTop?`<div class="pc__strip pc__strip--top">${starSvg}<span>Top recommendation</span></div>`:'')+(showBadge?`<div class="pc__strip">${bc}</div>`:'');
   return `<article class="pc ${isTop?'top':''}">${strip}
  <div class="pc__in"><div class="pc__cp"><img src="assets/copilot.png" alt="">Copilot + PC</div>
  <div class="pc__body"><div class="pc__img"><img src="assets/${l.img}" style="${l.st}" alt=""></div>
- <div class="pc__nm">${l.n}</div><div class="pc__pr">${l.price||'£1,299'}</div>${stars}
+ <div class="pc__nm">${l.n}</div><div class="pc__pr">${l.price||'$1,299'}</div>${stars}
  <ul class="checks">${l.c.map(chk).join('')}</ul><button class="btn btn--primary btn--lg">View details</button></div></div></article>`};
+function renderChips(){   // answers band on the results page mirrors what was picked
+  const chips=[];
+  STEPS.forEach((s,i)=>{if(s.rec||!s.tiles)return;(S.ans[i]||[]).forEach(k=>{if(s.tiles[k])chips.push(s.tiles[k].n.replace(/<br>/g,' '))})});
+  $('.band__c').innerHTML=chips.map(c=>`<span class="achip">${c}</span>`).join('');
+}
 function renderLaps(cols){
+  renderChips();
   // one heading for every path; every card carries a badge naming its collection (as in Figma "06a · one collection" and "xx")
   $('#resH').textContent='Laptops recommended for you';
-  const pick=cols.length>1
-    ? [[LAPS[0],'cp'],[PP_LAPS[1],'pp'],[LAPS[2],'cp']]                      // two collections: mixed list, Creator Pro on top
-    : (cols[0]==='pp'?PP_LAPS:LAPS).map(l=>[l,cols[0]]);                      // one collection: its three laptops
+  const [a,b]=cols;
+  const pick=b
+    ? [[LAPSBY[a][0],a],[LAPSBY[b][1],b],[LAPSBY[a][2],a]]                   // two collections: mixed list, first collection on top
+    : LAPSBY[a].map(l=>[l,a]);                                               // one collection: its three laptops
   $('#laps').innerHTML=`<div class="cards">${pick.map(([l,c],i)=>lapCard(l,c,true,i===0)).join('')}</div>`;
 }
-renderLaps(['cp']);
 $('#exts').innerHTML=EXTS.map(e=>`<article class="pc ext"><div class="pc__in"><div class="pc__body"><div class="pc__img"><img src="assets/${e.img}" style="${e.st}" alt=""></div>
  <div class="pc__nm">${e.n}</div><div class="pc__pr">${e.p}</div><button class="btn btn--primary btn--lg">Add to basket</button></div></div></article>`).join('');
 
@@ -628,7 +737,7 @@ $$('[data-tog]').forEach(t=>t.onclick=()=>t.classList.toggle('on'));
 document.addEventListener('click',e=>{const c=e.target.closest('[data-chk]');if(c)c.classList.toggle('on')});
 
 /* ---------- state + navigation ---------- */
-const S={view:'entry',step:0,ans:[[],[],[]]};
+const S={view:'entry',step:0,ans:resetAns()};
 const stage=$('#stage'), views={entry:$('#v-entry'),adv:$('#v-adv'),res:$('#v-res')};
 const crumb=$('#crumb');
 const setCrumb=last=>crumb.innerHTML=`Home  ›  Computing  ›  Laptops  ›  ${last}`;
@@ -658,10 +767,11 @@ $('#promoX').onclick=()=>{promoClosed=true;$('#promo').classList.add('is-off')};
 
 /* ---------- advisor ---------- */
 function stepper(){
-  const st=$('#stp'); const cols=[80,240,400,560];
-  st.innerHTML=cols.slice(0,3).map((x,i)=>`<i class="ln" style="left:${x}px"></i>`).join('')+
-    STEPS.map((s,i)=>`<div class="s" data-i="${i}" style="left:${cols[i]}px"><span class="b">${ico('check')}</span><span class="t">${s.label}</span></div>`).join('');
-  $('#pbar').innerHTML=STEPS.map((s,i)=>`<div data-i="${i}"><i></i><span>${['Primary need','Travel','Budget','Your matches'][i]}</span></div>`).join('');
+  const st=$('#stp'), n=STEPS.length, w=n<=4?160:n<=6?140:125, cx=i=>w*i+w/2;
+  st.style.width=n*w+'px';
+  st.innerHTML=Array.from({length:n-1},(_,i)=>`<i class="ln" style="left:${cx(i)}px;width:${w}px"></i>`).join('')+
+    STEPS.map((s,i)=>`<div class="s" data-i="${i}" style="left:${cx(i)}px;width:${w}px;margin-left:${-w/2}px"><span class="b">${ico('check')}</span><span class="t">${s.label}</span></div>`).join('');
+  $('#pbar').innerHTML=STEPS.map((s,i)=>`<div data-i="${i}"><i></i><span>${s.m}</span></div>`).join('');
   st.onclick=e=>{const s=e.target.closest('.s.done');if(s&&!locked)goStep(+s.dataset.i)};
 }
 function paintStepper(){
@@ -681,7 +791,7 @@ function pane(i){
       const col=c=>`<div class="rec__col"><img class="rec__img" src="assets/${COL[c].img}" alt="">${text(COL[c])}</div>`;
       p.innerHTML=`<h2>${s.title}</h2><p class="sub">We think these two collections are the best fit for you.</p>
       <button class="btn btn--primary btn--lg recBtn recBtn--two" id="seeRec">See recommended laptops ${ico('arrow')}</button>
-      <div class="rec rec--two"><div class="rec__cols">${col('cp')}<span class="rec__sep"></span>${col('pp')}</div></div>`;
+      <div class="rec rec--two"><div class="rec__cols">${col(cols[0])}<span class="rec__sep"></span>${col(cols[1])}</div></div>`;
     }else{
       const c=COL[cols[0]];
       p.innerHTML=`<h2>${s.title}</h2><p class="sub">We think the ${c.name} Collection is the best fit for you.</p>
@@ -694,16 +804,16 @@ function pane(i){
   const tiles=s.tiles.map((t,k)=>{
     const sel=S.ans[i].includes(k)?' sel':'';
     let inner='',cls='tile'+sel+' in';
-    if(i===0){const im=t.img;inner=`<div class="tile__img"><img src="assets/${im[0]}" alt=""><img ${t.crop?'class="crop" ':''}src="assets/${im[1]}" alt=""></div><div class="tile__b"><div class="tile__n">${t.n}</div></div><span class="tile__c">${ico('check')}</span>`;}
-    else if(i===1){cls+=' tx ic';inner=`<div class="tile__b"><div class="tile__ico">${ICONS[t.ic]}</div><div class="tile__n">${t.n}</div><div class="tile__d${t.ghost?' ghost':''}">${t.d}</div></div>`;}
+    if(s.kind==='photo'){const im=t.img;inner=`<div class="tile__img"><img src="assets/${im[0]}" alt=""><img ${t.crop?'class="crop" ':''}src="assets/${im[1]}" alt=""></div><div class="tile__b"><div class="tile__n">${t.n}</div>${t.d?`<div class="tile__d">${t.d}</div>`:''}</div><span class="tile__c">${ico('check')}</span>`;}
+    else if(s.kind==='icon'){cls+=' tx ic';inner=`<div class="tile__b"><div class="tile__ico">${ICONS[t.ic]}</div><div class="tile__n">${t.n}</div>${t.d?`<div class="tile__d${t.ghost?' ghost':''}">${t.d}</div>`:''}</div>${s.multi?`<span class="tile__c">${ico('check')}</span>`:''}`;}
     else{cls+=' tb';inner=`<div class="tile__b"><div class="tile__n">${t.n}</div></div>`;}
     return `<button class="${cls}" style="--i:${k}" data-k="${k}" aria-pressed="${!!sel}">${inner}</button>`}).join('');
-  p.innerHTML=`<h2>${s.title}</h2><p class="sub">${s.sub}</p><div class="tiles">${tiles}</div><button class="btn btn--primary btn--lg next" ${S.ans[i].length?'':'disabled'}>Next ${ico('arrow')}</button>`;
+  p.innerHTML=`<h2>${s.title}</h2><p class="sub">${s.sub}</p><div class="tiles${s.kind==='photo'?' tiles--photo':''}">${tiles}</div><button class="btn btn--primary btn--lg next" ${S.ans[i].length?'':'disabled'}>Next ${ico('arrow')}</button>`;
   p.querySelectorAll('.tile').forEach(t=>t.addEventListener('animationend',e=>{if(e.animationName==='answerIn')t.classList.remove('in');if(e.animationName==='answerSelect')t.classList.remove('pop')}));
   return p;
 }
 function syncMax(p,i){
-  const s=STEPS[i]; if(!s.multi)return;
+  const s=STEPS[i]; if(!s.multi||!s.max)return;
   p.querySelectorAll('.tile').forEach(t=>t.classList.toggle('dis',!t.classList.contains('sel')&&S.ans[i].length>=s.max));
 }
 const flow=$('#flow');
@@ -718,8 +828,16 @@ function mountStep(i,dir,first){
   let n=0;const fin=()=>{if(++n<(old?2:1))return;p.classList.remove('enter');old&&old.remove();flow.style.minHeight='';locked=false};
   p.addEventListener('animationend',fin,{once:true}); old&&old.addEventListener('animationend',fin,{once:true});
 }
+/* Q1 decides the path (see buildSteps); when the Q1 selection changes, later answers are cleared */
+let pathSig='';
+function choosePath(){
+  const sig=[...S.ans[0]].sort().join(',');
+  if(sig!==pathSig){pathSig=sig; STEPS=buildSteps(S.ans[0]); S.ans=[S.ans[0],...resetAns().slice(1)]; stepper();}
+}
 function goStep(i){
-  if(locked||i===S.step)return; locked=true;
+  if(locked||i===S.step)return;
+  if(S.step===0&&i===1)choosePath();
+  locked=true;
   const dir=i>S.step?'fwd':'back'; S.step=i; paintStepper(); mountStep(i,dir);
 }
 flow.addEventListener('click',e=>{
@@ -728,7 +846,7 @@ flow.addEventListener('click',e=>{
   if(t&&!t.classList.contains('dis')&&!locked){
     const k=+t.dataset.k, a=S.ans[i];
     if(s.multi){
-      const at=a.indexOf(k); if(at>-1)a.splice(at,1); else if(a.length<s.max)a.push(k);
+      const at=a.indexOf(k); if(at>-1)a.splice(at,1); else if(a.length<(s.max||99))a.push(k);
       t.classList.toggle('sel',a.includes(k)); t.setAttribute('aria-pressed',a.includes(k));
       if(a.includes(k)){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
       syncMax(t.closest('.pane'),i);
@@ -746,26 +864,42 @@ flow.addEventListener('click',e=>{
   if(e.target.closest('#seeRec')&&!locked){locked=true;setView('res','fwd')}
 });
 function startAssistant(){
-  if(locked)return; locked=true; S.step=0; S.ans=[[],[],[]];
+  if(locked)return; locked=true; S.step=0; S.ans=resetAns(); pathSig=''; STEPS=buildSteps([]); stepper();
   flow.innerHTML=''; paintStepper(); mountStep(0,'fwd',true); setView('adv','fwd');
 }
 function restart(){
-  if(locked)return; locked=true; S.step=0; S.ans=[[],[],[]];
-  if(S.view==='res'){flow.innerHTML='';paintStepper();mountStep(0,'back',true);setView('adv','back')}
-  else{locked=false;goStep(0)}
+  if(locked)return;
+  const inRes=S.view==='res', prev=S.step;
+  S.ans=resetAns(); pathSig=''; STEPS=buildSteps([]); stepper(); S.step=0;
+  if(inRes){locked=true;flow.innerHTML='';paintStepper();mountStep(0,'back',true);setView('adv','back')}
+  else if(prev!==0){locked=true;paintStepper();mountStep(0,'back')}
 }
 $('#start').onclick=startAssistant;
 $('#back').onclick=()=>goStep(S.step-1);
 $('#restart').onclick=restart; $('#restart2').onclick=restart;
-$('#back2').onclick=()=>{if(locked)return;locked=true;S.step=3;paintStepper();flow.innerHTML='';mountStep(3,'back',true);setView('adv','back')};
+$('#back2').onclick=()=>{if(locked)return;locked=true;S.step=STEPS.length-1;paintStepper();flow.innerHTML='';mountStep(S.step,'back',true);setView('adv','back')};
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('why'))e.preventDefault()});
 stepper();
 // desktop design is 1440 wide: scale it down proportionally on narrower laptop windows (mobile layout takes over ≤900px)
 const fit=()=>{const w=innerWidth;$('#app').style.zoom=(w>900&&w<1440)?(w/1440):''};
 addEventListener('resize',fit);fit();
-// debug / deep link:  index.html#2 … #6 jumps to a frame
-const hm=/^#([2-6])([ab])?$/.exec(location.hash), h=hm?+hm[1]:0; // #5 = one collection (Creator Pro), #5a = two collections, #5b = Premium only (same for #6)
-if(h>=2&&h<=6){S.ans=[hm[2]==='a'?[1,4]:hm[2]==='b'?[1]:[4],[0],[1]];if(h===6)renderLaps(colsFor(S.ans[0]));if(h<=5){S.step=h-2;stage.className='nav-fwd';views.entry.hidden=true;views.adv.hidden=false;S.view='adv';$('#promo').classList.add('is-off');setCrumb('Find my PC');paintStepper();mountStep(S.step,'fwd',true)}else{views.entry.hidden=true;views.res.hidden=false;S.view='res';$('#promo').classList.add('is-off');setCrumb('Find my PC')}}
+/* deep links (for reviewing a frame directly):
+   #5 / #5a / #5b = recommendation step (Creator Pro / two collections / Premium Performance); #6 / #6a / #6b = results
+   #<collection ids joined by +>:<step number> e.g. #pg:3, #pp+cp:2, #ce:rec, #ep:res  (pp ep cp pg ce) */
+(function(){
+  const hash=location.hash.slice(1); if(!hash)return;
+  let ids,target;
+  const hm=/^([56])([ab])?$/.exec(hash);
+  if(hm){ids=hm[2]==='a'?['pp','cp']:hm[2]==='b'?['pp']:['cp'];target=hm[1]==='5'?'rec':'res'}
+  else{const m=/^([a-z+]+):(\d+|rec|res)$/.exec(hash);if(!m)return;ids=m[1].split('+').filter(x=>Q1_ORDER.includes(x));target=m[2];if(!ids.length)return}
+  S.ans=resetAns(); S.ans[0]=ids.map(x=>Q1_ORDER.indexOf(x)); pathSig=[...S.ans[0]].sort().join(',');
+  STEPS=buildSteps(S.ans[0]); stepper();
+  STEPS.forEach((s,i)=>{if(i>0&&!s.rec)S.ans[i]=[0]});
+  views.entry.hidden=true; $('#promo').classList.add('is-off'); setCrumb('Find my PC');
+  if(target==='res'){views.res.hidden=false; S.view='res'; renderLaps(colsFor(S.ans[0])); return}
+  S.step=target==='rec'?STEPS.length-1:Math.min(Math.max(+target-1,0),STEPS.length-1);
+  views.adv.hidden=false; S.view='adv'; paintStepper(); mountStep(S.step,'fwd',true);
+})();
 })();
 </script>
 
