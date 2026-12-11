@@ -607,22 +607,22 @@ Object.assign(ICONS,{
 /* ---- Collections (from "Microsoft Collections – Help Me Choose mappings") ---- */
 const PH='left:0;top:0;width:260px;height:194px;object-fit:contain';
 const COL={
- pp:{id:'pp',name:'Premium Performance',img:'tile3.png',q1img:['tile2.png','tile3.png'],q1d:'I want all day performance for work and gaming',
+ pp:{id:'pp',q1n:'Work &amp; productivity',name:'Premium Performance',img:'tile3.png',q1img:['tile2.png','tile3.png'],q1d:'I want all day performance for work and gaming',
      desc:'For all-day work performance with gaming power.',
      checks:['All-day work performance','Gaming power when you need it','Copilot+ PC options','Faster ways to work with AI']},
- ep:{id:'ep',name:'Everyday Productivity',img:'tile1.png',q1img:['tile0.png','tile1.png'],q1d:'For my everyday projects, school and multitasking',
+ ep:{id:'ep',q1n:'Everyday tasks',name:'Everyday Productivity',img:'tile1.png',q1img:['tile0.png','tile1.png'],q1d:'For my everyday projects, school and multitasking',
      desc:'For everyday projects, school and multitasking.',
      checks:['Reliable for everyday projects','Great for school and multitasking','Smooth, responsive performance','Portable for home or campus']},
- cp:{id:'cp',name:'Creator Pro',img:'creator.png',q1img:['tile8.png','tile9.png'],q1d:'I want to create and design using advanced apps',
+ cp:{id:'cp',q1n:'Creative work',name:'Creator Pro',img:'creator.png',q1img:['tile8.png','tile9.png'],q1d:'I want to create and design using advanced apps',
      desc:'Built for creativity. Powerful performance for photo and video editing, design and content creation.',
      checks:['High performance processors','Great for creative apps','Vibrant, high-quality displays','Designed for multitasking']},
- pg:{id:'pg',name:'Power Gaming',img:'tile5.png',q1img:['tile4.png','tile5.png'],q1d:'I want high performance for gaming and beyond',
+ pg:{id:'pg',q1n:'Entertainment &amp; leisure',name:'Power Gaming',img:'tile5.png',q1img:['tile4.png','tile5.png'],q1d:'I want high performance for gaming and beyond',
      desc:'High performance for gaming and beyond.',
      checks:['High performance for gaming and beyond','Dedicated graphics','Fast, smooth displays','Room for your game library']},
- ce:{id:'ce',name:'Core Essentials',img:'tile7.png',q1img:['tile6.png','tile7.png'],crop:1,q1d:'For all my browsing, email and streaming needs',
+ ce:{id:'ce',q1n:'Learning &amp; education',name:'Core Essentials',img:'tile7.png',q1img:['tile6.png','tile7.png'],crop:1,q1d:'For all my browsing, email and streaming needs',
      desc:'For daily browsing, email and streaming.',
      checks:['Great for browsing and email','Easy streaming and video calls','Everyday value','Simple and dependable']}};
-const Q1_ORDER=['pp','ep','cp','pg','ce'];      // order of the answers in question 1
+const Q1_ORDER=['ep','pp','pg','ce','cp'];      // order of the answers in question 1
 const PRIO=['cp','pp','ep','pg','ce'];          // order collections are shown when two are picked
 const colsFor=ans=>{const s=new Set((ans||[]).map(k=>Q1_ORDER[k]));if(!s.size)s.add('cp');return PRIO.filter(x=>s.has(x))};
 
@@ -648,7 +648,7 @@ QS.ep_t2={...QS.ep_t,title:'What type of tasks do you do?'};
 const ROUTES={pp:['pp_t','pp_w','files','budget'],ep:['ep_t','ep_w','files','budget'],cp:['cp_t','cp_w','files'],pg:['pg_g','pg_o','pg_n','budget'],ce:['ce_t','ce_w','files','budget']};
 const TWO_TASKS={ce:'ce_t',ep:'ep_t2',pp:'pp_t',cp:'cp_t',pg:'pg_g'};   // two-collection path: one task question per picked collection, in this order
 const Q1={kind:'photo',label:'Primary Need',m:'Primary need',title:'What will you mainly use your new laptop for?',sub:'Choose up to 2',multi:true,max:2,
-  tiles:Q1_ORDER.map(id=>({id,n:COL[id].name,d:COL[id].q1d,img:COL[id].q1img,crop:COL[id].crop}))};
+  tiles:Q1_ORDER.map(id=>({id,n:COL[id].q1n,d:COL[id].q1d,img:COL[id].q1img,crop:COL[id].crop}))};
 const REC={label:'Your recommendations',m:'Matches',rec:true,title:'Based on your answers...'};
 /* Q1 decides the path: one collection → its own questions; two → one task question per collection + where + budget */
 function buildSteps(ans0){
